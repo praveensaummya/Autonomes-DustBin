@@ -33,6 +33,7 @@ constexpr float AutoStopDistanceCm = 15.0f;
 constexpr unsigned long SensorIntervalMs = 250;
 constexpr unsigned long EchoTimeoutUs = 25000;
 constexpr float SoundSpeed = 0.0343f;
+constexpr int MpuAddress = 0x68;
 }
 
 enum class RoverMode { Manual, Auto };
@@ -43,3 +44,5 @@ inline const char* modeToString(RoverMode mode) {
 inline RoverMode modeFromString(const String& value) {
   return value == "auto" ? RoverMode::Auto : RoverMode::Manual;
 }
+
+// appended

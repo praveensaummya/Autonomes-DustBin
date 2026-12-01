@@ -1,0 +1,8 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v04.FCStd"
+d=App.openDocument(p)
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+Gui.activeDocument().activeView().saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v04_preview.png",1600,1200,"Current")
+print("V04 preview exported")

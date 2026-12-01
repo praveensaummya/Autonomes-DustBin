@@ -5,6 +5,7 @@
 #include "sensors.h"
 #include "lid.h"
 #include "lcd_display.h"
+#include "imu.h"
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
@@ -55,6 +56,11 @@ static void handleSensors() {
   json += "\"irRight\":" + String(irRight) + ",";
   json += "\"mode\":\"" + String(modeToString(roverMode)) + "\",";
   json += "\"avoidance\":" + String(obstacleAvoidanceEnabled ? "true" : "false");
+  ImuData imu = readImu();
+  json += ",\"imu\":{" + String("\"ok\":") + String(imu.ok ? "true" : "false") +
+          ",\"ax\":" + String(imu.ax, 3) + ",\"ay\":" + String(imu.ay, 3) + ",\"az\":" + String(imu.az, 3) +
+          ",\"gx\":" + String(imu.gx, 3) + ",\"gy\":" + String(imu.gy, 3) + ",\"gz\":" + String(imu.gz, 3) +
+          ",\"temp\":" + String(imu.temp, 2) + "}";
   json += "}";
   server.send(200, "application/json", json);
 }

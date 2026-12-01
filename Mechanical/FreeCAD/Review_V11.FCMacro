@@ -1,0 +1,80 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v11.FCStd"
+d=App.openDocument(p)
+v=Gui.activeDocument().activeView()
+
+# Closed assembly
+for o in d.Objects:
+    if o.Label in [
+        "Flat acrylic gate 55 degree UP-open reference pose",
+        "Servo-to-gate connecting rod - UP-open reference",
+        "Servo crank arm - UP-open reference"
+    ]:
+        o.Visibility=False
+    if o.Label in [
+        "Flat rocker door - 3mm acrylic - closed position",
+        "Servo-to-gate connecting rod - closed position",
+        "Servo crank arm - above-gate linkage"
+    ]:
+        o.Visibility=True
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V11_Assembly_Closed_preview.png",1600,1200,"Current")
+
+# Front elevation
+v.viewFront()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V11_Front_Elevation_preview.png",1600,1200,"Current")
+
+# Side view shows the servo above the top hinge and the rod to the lower door edge.
+v.viewRight()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V11_Side_Linkage_preview.png",1600,1200,"Current")
+
+# Up-open state. The lower gate edge is intended to lift inwards into +Y.
+for o in d.Objects:
+    if o.Label in [
+        "Flat rocker door - 3mm acrylic - closed position",
+        "Servo-to-gate connecting rod - closed position",
+        "Servo crank arm - above-gate linkage"
+    ]:
+        o.Visibility=False
+        o.ViewObject.Visibility=False
+    if o.Label in [
+        "Flat acrylic gate 55 degree UP-open reference pose",
+        "Servo-to-gate connecting rod - UP-open reference",
+        "Servo crank arm - UP-open reference"
+    ]:
+        o.Visibility=True
+        o.ViewObject.Visibility=True
+        o.ViewObject.Transparency=0
+        if o.Label == "Flat acrylic gate 55 degree UP-open reference pose":
+            o.ViewObject.ShapeColor=(0.82,0.18,0.08)
+        else:
+            o.ViewObject.ShapeColor=(0.22,0.24,0.28)
+Gui.updateGui()
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V11_Gate_Up_Open_preview.png",1600,1200,"Current")
+
+# Geometry validation and linkage movement calculation
+out="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V11_Model_Check.txt"
+f=open(out,"w")
+valid=0
+invalid=[]
+for o in d.Objects:
+    if hasattr(o,"Shape") and not o.Shape.isNull():
+        ok=o.Shape.isValid()
+        if ok: valid+=1
+        else: invalid.append(o.Label)
+        bb=o.Shape.BoundBox
+        f.write("%s | valid=%s | bbox=(%.1f,%.1f,%.1f)\n" %
+            (o.Label,ok,bb.XLength,bb.YLength,bb.ZLength))
+f.write("\nValid shapes: %d\n"%valid)
+f.write("Invalid shapes: "+("; ".join(invalid) if invalid else "none")+"\n")
+f.write("Door pivot axis: Z=%.1f mm at the top edge.\n" % (171+82+2))
+f.write("Door opening reference: +55 degrees about X; lower edge moves inward/up.\n")
+f.write("Servo horn reference: -70 degrees about X.\n")
+f.close()
+print("V11 closed, side-linkage, open previews and geometry check exported")

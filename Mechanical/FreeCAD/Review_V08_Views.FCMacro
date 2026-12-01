@@ -1,0 +1,44 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v08.FCStd"
+d=App.openDocument(p)
+v=Gui.activeDocument().activeView()
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V08_Assembly_preview.png",1600,1200,"Current")
+
+# Demonstrate the inward-open rocker pose.
+for o in d.Objects:
+    if o.Label == "Curved wall-mounted rocker flap - closed/rest position":
+        o.Visibility=False
+    elif o.Label == "Rocker flap 35 degree inward-open reference pose":
+        o.Visibility=True
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V08_Rocker_Open_preview.png",1600,1200,"Current")
+
+# Isolate the removable interface: floor, gasket, locating pins, receiver brackets and fasteners.
+keep = [
+ "Chassis floor - 3mm acrylic",
+ "Left lower electronics side panel - 2mm",
+ "Right lower electronics side panel - 2mm",
+ "Front sensor fascia - 2mm",
+ "Rear lower service panel - 2mm",
+ "Upper garbage module floor - 3mm acrylic with mounting holes",
+ "2mm perimeter isolation gasket - upper module interface",
+ "Cable pass-through grommet - 14mm OD",
+ "Lower-side 6-way quick-disconnect connector placeholder",
+ "Upper-side connector plug placeholder"
+]
+for o in d.Objects:
+    if o.isDerivedFrom("App::DocumentObjectGroup"):
+        o.Visibility=True
+    else:
+        o.Visibility=(o.Label in keep or o.Label.startswith((
+            "Lower rover receiver L-bracket","M4 removable module bolt",
+            "M4 washer","M4 nyloc nut","M3 receiver bracket side fixing screw",
+            "Lower alignment-pin receiver boss","Upper module 6mm locating dowel")))
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V08_Module_Attachment_preview.png",1600,1200,"Current")
+print("V08 assembly, open-rocker, and module-interface previews exported")

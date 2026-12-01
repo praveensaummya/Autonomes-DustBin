@@ -1,0 +1,48 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v09.FCStd"
+d=App.openDocument(p)
+v=Gui.activeDocument().activeView()
+
+# Full assembly, closed rocker plate.
+for o in d.Objects:
+    if o.Label == "Flat acrylic door 35 degree inward-open reference pose":
+        o.Visibility=False
+    if o.Label == "Flat rocker door - 3mm acrylic - closed position":
+        o.Visibility=True
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V09_Assembly_preview.png",1600,1200,"Current")
+
+# Front elevation to verify LCD-above-phone arrangement.
+v.viewFront()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V09_Front_Elevation_preview.png",1600,1200,"Current")
+
+# Open-door reference pose.
+for o in d.Objects:
+    if o.Label == "Flat rocker door - 3mm acrylic - closed position":
+        o.Visibility=False
+    if o.Label == "Flat acrylic door 35 degree inward-open reference pose":
+        o.Visibility=True
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V09_Door_Open_preview.png",1600,1200,"Current")
+
+# Record shape validity and important layout bounds.
+out="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V09_Model_Check.txt"
+f=open(out,"w")
+valid=0
+invalid=[]
+for o in d.Objects:
+    if hasattr(o,"Shape") and not o.Shape.isNull():
+        ok=o.Shape.isValid()
+        if ok: valid+=1
+        else: invalid.append(o.Label)
+        bb=o.Shape.BoundBox
+        f.write("%s | valid=%s | volume=%.2f | bbox=(%.1f,%.1f,%.1f)\n" %
+            (o.Label,ok,o.Shape.Volume,bb.XLength,bb.YLength,bb.ZLength))
+f.write("\nValid shapes: %d\n"%valid)
+f.write("Invalid shapes: "+("; ".join(invalid) if invalid else "none")+"\n")
+f.close()
+print("V09 previews and geometry check exported")

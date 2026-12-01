@@ -1,0 +1,185 @@
+# Autonomous Dustbin Rover - layout model v0.1
+# All dimensions are provisional layout dimensions in mm.
+# Run with FreeCAD GUI. Edit the PARAMETERS section after measuring real hardware.
+
+import FreeCAD as App
+import Part
+import FreeCADGui as Gui
+
+# ---------------- PARAMETERS (mm) ----------------
+BASE_W = 280.0
+BASE_L = 320.0
+BASE_T = 3.0
+BODY_W = 280.0
+BODY_L = 320.0
+BODY_H = 190.0
+ACRYLIC_2 = 2.0
+WHEEL_D = 65.0
+WHEEL_T = 26.0
+WHEEL_TRACK = 316.0       # wheel centre-to-centre, provisional
+AXLE_SPACING = 210.0      # front/rear wheel centre spacing, provisional
+GROUND_CLEARANCE = 4.0
+DECK_Z = GROUND_CLEARANCE + WHEEL_D
+BIN_W = 180.0
+BIN_L = 180.0
+BIN_H = 155.0
+BIN_WALL = 2.0
+LID_T = 3.0
+# -------------------------------------------------
+
+doc_name = "DustBin_Rover_Layout_v01"
+try:
+    old = App.getDocument(doc_name)
+    if old:
+        App.closeDocument(doc_name)
+except:
+    pass
+
+doc = App.newDocument(doc_name)
+
+def group(name):
+    return doc.addObject("App::DocumentObjectGroup", name.replace(" ", "_"))
+
+def box(group_obj, name, length, width, height, x, y, z, color, transparency=0):
+    obj = doc.addObject("PartDesign::Feature", name.replace(" ", "_"))
+    obj.Label = name
+    obj.Shape = Part.makeBox(length, width, height, App.Vector(x, y, z))
+    obj.addProperty("App::PropertyString", "MaterialNote", "Fabrication")
+    obj.MaterialNote = "Acrylic - provisional"
+    obj.addProperty("App::PropertyLength", "PanelThickness", "Fabrication")
+    obj.PanelThickness = height if height <= 3.01 else 0
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.12, 0.12, 0.12)
+    obj.ViewObject.Transparency = transparency
+    group_obj.addObject(obj)
+    return obj
+
+def cylinder(group_obj, name, radius, length, base, rotation, color):
+    obj = doc.addObject("PartDesign::Feature", name.replace(" ", "_"))
+    obj.Label = name
+    shape = Part.makeCylinder(radius, length)
+    shape.rotate(App.Vector(0,0,0), App.Vector(0,1,0), 90)
+    shape.translate(App.Vector(*base))
+    obj.Shape = shape
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.08,0.08,0.08)
+    group_obj.addObject(obj)
+    return obj
+
+g_chassis = group("01 - Structural chassis - 3mm acrylic")
+g_shell = group("02 - Outer casing - 2mm acrylic")
+g_bin = group("03 - Waste container - 2mm acrylic")
+g_drive = group("04 - Drive layout - provisional placeholders")
+g_electronics = group("05 - Electronics and user interface placeholders")
+g_lid = group("06 - Lid and servo layout")
+
+# Coordinate convention: front is -Y, left/right are +/-X, floor is Z=0.
+# Wheels sit outboard of the body side panels. Wheel dimensions/positions are placeholders.
+wheel_z = GROUND_CLEARANCE + WHEEL_D/2
+wheel_y_front = -AXLE_SPACING/2
+wheel_y_rear = AXLE_SPACING/2
+wheel_x_left = -WHEEL_TRACK/2
+wheel_x_right = WHEEL_TRACK/2
+
+# Main load-bearing floor plate (3mm).
+box(g_chassis, "Chassis floor - 3mm", BASE_W, BASE_L, BASE_T,
+    -BASE_W/2, -BASE_L/2, DECK_Z, (0.22,0.42,0.62))
+
+# Outer body panels: flat panels, screw assembled; no acrylic bending required.
+wall_z = DECK_Z + BASE_T
+box(g_shell, "Left outer side - 2mm", ACRYLIC_2, BODY_L, BODY_H,
+    -BODY_W/2, -BODY_L/2, wall_z, (0.22,0.68,0.78), 8)
+box(g_shell, "Right outer side - 2mm", ACRYLIC_2, BODY_L, BODY_H,
+    BODY_W/2-ACRYLIC_2, -BODY_L/2, wall_z, (0.22,0.68,0.78), 8)
+box(g_shell, "Front fascia - 2mm", BODY_W-2*ACRYLIC_2, ACRYLIC_2, BODY_H,
+    -BODY_W/2+ACRYLIC_2, -BODY_L/2, wall_z, (0.12,0.28,0.40), 0)
+box(g_shell, "Rear service panel - 2mm", BODY_W-2*ACRYLIC_2, ACRYLIC_2, BODY_H,
+    -BODY_W/2+ACRYLIC_2, BODY_L/2-ACRYLIC_2, wall_z, (0.12,0.28,0.40), 0)
+
+# Four wheel placeholders; cylinder axis is X.
+for side, x in [("Left", wheel_x_left), ("Right", wheel_x_right)]:
+    for axle, y in [("Front", wheel_y_front), ("Rear", wheel_y_rear)]:
+        base_x = x - WHEEL_T/2
+        wheel = doc.addObject("PartDesign::Feature", side+"_"+axle+"_Wheel_PLACEHOLDER")
+        wheel.Label = side+" "+axle+" wheel - placeholder"
+        sh = Part.makeCylinder(WHEEL_D/2, WHEEL_T)
+        sh.rotate(App.Vector(0,0,0), App.Vector(0,1,0), 90)
+        sh.translate(App.Vector(base_x, y, wheel_z))
+        wheel.Shape = sh
+        wheel.ViewObject.ShapeColor = (0.12,0.12,0.14)
+        wheel.ViewObject.LineColor = (0.04,0.04,0.04)
+        g_drive.addObject(wheel)
+
+# TT motor visual placeholders, positioned inboard of each wheel.
+for side, sx in [("Left",-1), ("Right",1)]:
+    for axle, y in [("Front",wheel_y_front), ("Rear",wheel_y_rear)]:
+        box(g_drive, side+" "+axle+" TT motor placeholder", 66, 23, 18,
+            sx*105-33, y-11.5, wheel_z-9, (0.82,0.62,0.18), 0)
+
+# Removable waste bin: open-top rectangular tub, nested inside shell.
+bin_floor_z = wall_z + 12
+bin_x = -BIN_W/2
+bin_y = -BIN_L/2 + 5
+box(g_bin, "Waste bin floor - 2mm", BIN_W, BIN_L, BIN_WALL,
+    bin_x, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin left wall - 2mm", BIN_WALL, BIN_L, BIN_H,
+    bin_x, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin right wall - 2mm", BIN_WALL, BIN_L, BIN_H,
+    bin_x+BIN_W-BIN_WALL, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin front wall - 2mm", BIN_W-2*BIN_WALL, BIN_WALL, BIN_H,
+    bin_x+BIN_WALL, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin rear wall - 2mm", BIN_W-2*BIN_WALL, BIN_WALL, BIN_H,
+    bin_x+BIN_WALL, bin_y+BIN_L-BIN_WALL, bin_floor_z, (0.72,0.82,0.90), 15)
+
+# Lid panel and simple hinge rod, shown closed. Servo horn/linkage to be dimensioned later.
+lid_z = bin_floor_z + BIN_H + 3
+box(g_lid, "Lid panel - 3mm - closed position", BIN_W+12, BIN_L+12, LID_T,
+    bin_x-6, bin_y-6, lid_z, (0.10,0.18,0.25), 0)
+hinge = doc.addObject("PartDesign::Feature", "Lid_Hinge_Rod_PLACEHOLDER")
+hinge.Label = "Lid hinge rod - placeholder"
+hinge.Shape = Part.makeCylinder(2.5, BIN_W+16, App.Vector(bin_x-8,bin_y+BIN_L+1,lid_z+LID_T/2), App.Vector(1,0,0))
+hinge.ViewObject.ShapeColor = (0.75,0.75,0.78)
+g_lid.addObject(hinge)
+
+# Front sensor fascia placeholders: HC-SR04 module and IR sensor positions.
+# These are visual markers only; drill pattern waits for actual module dimensions.
+front_y = -BODY_L/2 - 1
+box(g_electronics, "HC-SR04 module placeholder", 45, 8, 20,
+    -22.5, front_y, wall_z+105, (0.12,0.12,0.15), 0)
+for x, side in [(-78,"Left"),(78,"Right")]:
+    box(g_electronics, side+" IR sensor placeholder", 18, 8, 18,
+        x-9, front_y, wall_z+100, (0.20,0.20,0.22), 0)
+
+# LCD placeholder on upper front fascia (visual only).
+box(g_electronics, "16x2 LCD placeholder", 72, 5, 28,
+    -36, front_y-1, wall_z+45, (0.08,0.12,0.14), 0)
+
+# Phone/camera mounting concept: raised front-facing bracket, not yet dimensioned.
+box(g_electronics, "Phone camera support post - concept", 5, 5, 65,
+    -2.5, -BODY_L/2+22, wall_z+BODY_H-5, (0.72,0.72,0.76), 0)
+box(g_electronics, "Huawei Y6 II phone cradle - placeholder", 78, 12, 145,
+    -39, -BODY_L/2+12, wall_z+BODY_H+55, (0.18,0.18,0.20), 25)
+
+# Servo block placeholder near rear edge of lid.
+box(g_lid, "MG996R servo placeholder", 41, 21, 43,
+    BIN_W/2-48, bin_y+BIN_L-28, lid_z-48, (0.72,0.28,0.18), 0)
+
+# Electronics bay tray placeholder at rear, below waste-bin footprint.
+box(g_electronics, "Electronics mounting tray - 3mm concept", 115, 75, 3,
+    65, 35, wall_z+8, (0.32,0.48,0.60), 0)
+box(g_electronics, "Battery pack placeholder", 95, 55, 38,
+    75, 45, wall_z+11, (0.20,0.24,0.28), 0)
+
+# Document-level notes make the status explicit.
+doc.addObject("App::FeaturePython", "DesignNotes") if False else None
+doc.recompute()
+
+# Hide group children initially only where appropriate? Keep all visible for assembly review.
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+Gui.activeDocument().activeView().setAnimationEnabled(False) if hasattr(Gui.activeDocument().activeView(),"setAnimationEnabled") else None
+
+out_path = "/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v01.FCStd"
+doc.recompute()
+doc.saveAs(out_path)
+print("Saved provisional layout: " + out_path)

@@ -1,0 +1,20 @@
+import FreeCAD as App
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v08.FCStd"
+d=App.openDocument(p)
+out="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V08_Model_Check.txt"
+f=open(out,"w")
+f.write("Document: "+d.Label+"\n")
+valid=0
+invalid=[]
+for o in d.Objects:
+    if hasattr(o,"Shape") and not o.Shape.isNull():
+        ok=o.Shape.isValid()
+        if ok: valid+=1
+        else: invalid.append(o.Label)
+        bb=o.Shape.BoundBox
+        f.write("%s | valid=%s | volume=%.2f | bbox=(%.1f,%.1f,%.1f)\n" %
+            (o.Label,ok,o.Shape.Volume,bb.XLength,bb.YLength,bb.ZLength))
+f.write("\nValid shapes: %d\n"%valid)
+f.write("Invalid shapes: "+("; ".join(invalid) if invalid else "none")+"\n")
+f.close()
+print("V08 geometry validation done")

@@ -5,6 +5,7 @@
 #include "sensors.h"
 #include "lid.h"
 #include "lcd_display.h"
+#include "imu.h"
 #include "web_server.h"
 
 void setup() {
@@ -12,6 +13,7 @@ void setup() {
   delay(1000);
 
   initLcd();
+  initImu();
   initMotors();
   initSensors();
   initLid();

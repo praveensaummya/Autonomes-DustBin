@@ -1,0 +1,34 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v10.FCStd"
+d=App.openDocument(p)
+v=Gui.activeDocument().activeView()
+# Complete assembly
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V10_Assembly_preview.png",1600,1200,"Current")
+# Front elevation: verifies LCD, phone, raised flat door and added height
+v.viewFront()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V10_Front_Elevation_preview.png",1600,1200,"Current")
+# Side elevation: verifies the additional vertical upper-bin space
+v.viewRight()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V10_Side_Elevation_preview.png",1600,1200,"Current")
+# Geometry validity report
+out="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V10_Model_Check.txt"
+f=open(out,"w")
+valid=0
+invalid=[]
+for o in d.Objects:
+    if hasattr(o,"Shape") and not o.Shape.isNull():
+        ok=o.Shape.isValid()
+        if ok: valid+=1
+        else: invalid.append(o.Label)
+        bb=o.Shape.BoundBox
+        f.write("%s | valid=%s | bbox=(%.1f,%.1f,%.1f)\n" %
+            (o.Label,ok,bb.XLength,bb.YLength,bb.ZLength))
+f.write("\nValid shapes: %d\n"%valid)
+f.write("Invalid shapes: "+("; ".join(invalid) if invalid else "none")+"\n")
+f.close()
+print("V10 previews and geometry check exported")

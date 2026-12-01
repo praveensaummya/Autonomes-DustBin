@@ -1,0 +1,192 @@
+# Autonomous Dustbin Rover - drive/chassis layout v0.2
+# Dimensions in mm. RB0012 motor and RB0098 wheel envelopes updated from supplied catalogue specs.
+# Motor envelope is represented as a simplified gearbox + motor-can assembly.
+# Output shaft geometry is still a placeholder pending shaft measurement.
+
+import FreeCAD as App
+import Part
+import FreeCADGui as Gui
+
+# ---------------- PARAMETERS (mm) ----------------
+BASE_W = 280.0
+BASE_L = 320.0
+BASE_T = 3.0
+BODY_W = 280.0
+BODY_L = 320.0
+BODY_H = 190.0
+ACRYLIC_2 = 2.0
+
+MOTOR_LEN = 70.0       # RB0012 approx overall length
+MOTOR_W = 22.0         # RB0012 approx width
+MOTOR_H = 18.0         # RB0012 approx height
+MOTOR_CAN_LEN = 32.0   # visual split only; not a confirmed motor sub-dimension
+MOTOR_CAN_D = 18.0     # visual split only
+
+WHEEL_D = 65.0         # RB0098 catalogue approx diameter
+WHEEL_T = 26.0         # RB0098 catalogue approx width
+WHEEL_TRACK = 316.0    # wheel centre-to-centre, provisional
+AXLE_SPACING = 210.0   # front/rear wheel centre spacing, provisional
+GROUND_CLEARANCE = 4.0
+DECK_Z = GROUND_CLEARANCE + WHEEL_D + 5.5
+BIN_W = 180.0
+BIN_L = 180.0
+BIN_H = 155.0
+BIN_WALL = 2.0
+LID_T = 3.0
+# -------------------------------------------------
+
+doc_name = "DustBin_Rover_Layout_v02"
+try:
+    old = App.getDocument(doc_name)
+    if old:
+        App.closeDocument(doc_name)
+except:
+    pass
+doc = App.newDocument(doc_name)
+
+def group(name):
+    return doc.addObject("App::DocumentObjectGroup", name.replace(" ", "_"))
+
+def box(group_obj, name, length, width, height, x, y, z, color, transparency=0):
+    obj = doc.addObject("PartDesign::Feature", name.replace(" ", "_"))
+    obj.Label = name
+    obj.Shape = Part.makeBox(length, width, height, App.Vector(x, y, z))
+    obj.addProperty("App::PropertyString", "MaterialNote", "Fabrication")
+    obj.MaterialNote = "Acrylic - provisional"
+    obj.addProperty("App::PropertyLength", "PanelThickness", "Fabrication")
+    obj.PanelThickness = height if height <= 3.01 else 0
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.12, 0.12, 0.12)
+    obj.ViewObject.Transparency = transparency
+    group_obj.addObject(obj)
+    return obj
+
+def feature(group_obj, name, shape, color, transparency=0):
+    obj = doc.addObject("PartDesign::Feature", name.replace(" ", "_"))
+    obj.Label = name
+    obj.Shape = shape
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.08, 0.08, 0.08)
+    obj.ViewObject.Transparency = transparency
+    group_obj.addObject(obj)
+    return obj
+
+g_chassis = group("01 - Structural chassis - 3mm acrylic")
+g_shell = group("02 - Outer casing - 2mm acrylic")
+g_bin = group("03 - Waste container - 2mm acrylic")
+g_drive = group("04 - RB0012 motors and RB0098 wheels")
+g_electronics = group("05 - Electronics and user interface placeholders")
+g_lid = group("06 - Lid and servo layout")
+
+# Coordinate convention: front is -Y; left/right are +/-X; floor is Z=0.
+wheel_z = GROUND_CLEARANCE + WHEEL_D/2
+wheel_y_front = -AXLE_SPACING/2
+wheel_y_rear = AXLE_SPACING/2
+wheel_x_left = -WHEEL_TRACK/2
+wheel_x_right = WHEEL_TRACK/2
+
+# 3mm structural floor. DECK_Z now gives 5.5mm nominal vertical gap above tyre top.
+box(g_chassis, "Chassis floor - 3mm acrylic", BASE_W, BASE_L, BASE_T,
+    -BASE_W/2, -BASE_L/2, DECK_Z, (0.22,0.42,0.62))
+
+# Flat 2mm acrylic panels; separate pieces for hand cutting and screw assembly.
+wall_z = DECK_Z + BASE_T
+box(g_shell, "Left outer side - 2mm", ACRYLIC_2, BODY_L, BODY_H,
+    -BODY_W/2, -BODY_L/2, wall_z, (0.22,0.68,0.78), 8)
+box(g_shell, "Right outer side - 2mm", ACRYLIC_2, BODY_L, BODY_H,
+    BODY_W/2-ACRYLIC_2, -BODY_L/2, wall_z, (0.22,0.68,0.78), 8)
+box(g_shell, "Front fascia - 2mm", BODY_W-2*ACRYLIC_2, ACRYLIC_2, BODY_H,
+    -BODY_W/2+ACRYLIC_2, -BODY_L/2, wall_z, (0.12,0.28,0.40), 0)
+box(g_shell, "Rear service panel - 2mm", BODY_W-2*ACRYLIC_2, ACRYLIC_2, BODY_H,
+    -BODY_W/2+ACRYLIC_2, BODY_L/2-ACRYLIC_2, wall_z, (0.12,0.28,0.40), 0)
+
+# Four RB0098 wheel placeholders: 65mm OD x 26mm wide, shaft axis along X.
+for side, x in [("Left", wheel_x_left), ("Right", wheel_x_right)]:
+    for axle, y in [("Front", wheel_y_front), ("Rear", wheel_y_rear)]:
+        base_x = x - WHEEL_T/2
+        sh = Part.makeCylinder(WHEEL_D/2, WHEEL_T)
+        sh.rotate(App.Vector(0,0,0), App.Vector(0,1,0), 90)
+        sh.translate(App.Vector(base_x, y, wheel_z))
+        feature(g_drive, side+" "+axle+" RB0098 wheel - 65x26 placeholder",
+                sh, (0.12,0.12,0.14))
+
+# Four RB0012 motors. Overall envelope: approx 70 x 22 x 18mm.
+# Each assembly is placed inside the side wall, aligned to its wheel axle.
+# The 32mm cylindrical can is a visual split only; the exact gearbox/can boundary is unverified.
+for side, sx in [("Left",-1), ("Right",1)]:
+    motor_x = BODY_W/2 - ACRYLIC_2 - MOTOR_W - 1.0 if sx > 0 else -BODY_W/2 + ACRYLIC_2 + 1.0
+    outer_x = motor_x + MOTOR_W if sx > 0 else motor_x
+    for axle, y in [("Front",wheel_y_front), ("Rear",wheel_y_rear)]:
+        gear_y = y - (MOTOR_LEN-MOTOR_CAN_LEN)/2
+        can_y = y - (MOTOR_LEN-MOTOR_CAN_LEN)/2 - MOTOR_CAN_LEN
+        z0 = wheel_z - MOTOR_H/2
+        gear_len = MOTOR_LEN-MOTOR_CAN_LEN
+        gearbox = Part.makeBox(MOTOR_W, gear_len, MOTOR_H,
+                               App.Vector(motor_x, gear_y, z0))
+        feature(g_drive, side+" "+axle+" RB0012 gearbox envelope",
+                gearbox, (0.88,0.72,0.12))
+        can_axis_x = motor_x + MOTOR_W/2
+        can = Part.makeCylinder(MOTOR_CAN_D/2, MOTOR_CAN_LEN,
+                                App.Vector(can_axis_x, can_y, wheel_z),
+                                App.Vector(0,1,0))
+        feature(g_drive, side+" "+axle+" RB0012 motor can envelope",
+                can, (0.58,0.58,0.60))
+        # Generic 5mm-radius axle coupling placeholder; shaft length/diameter not confirmed.
+        if sx > 0:
+            shaft_base = App.Vector(outer_x, y, wheel_z)
+        else:
+            shaft_base = App.Vector(outer_x-8.0, y, wheel_z)
+        shaft = Part.makeCylinder(2.5, 8.0, shaft_base, App.Vector(1,0,0))
+        feature(g_drive, side+" "+axle+" motor output shaft - placeholder",
+                shaft, (0.78,0.78,0.80))
+
+# Removable bin remains a provisional envelope; final capacity and clearances to be checked.
+bin_floor_z = wall_z + 12
+bin_x = -BIN_W/2
+bin_y = -BIN_L/2 + 5
+box(g_bin, "Waste bin floor - 2mm", BIN_W, BIN_L, BIN_WALL,
+    bin_x, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin left wall - 2mm", BIN_WALL, BIN_L, BIN_H,
+    bin_x, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin right wall - 2mm", BIN_WALL, BIN_L, BIN_H,
+    bin_x+BIN_W-BIN_WALL, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin front wall - 2mm", BIN_W-2*BIN_WALL, BIN_WALL, BIN_H,
+    bin_x+BIN_WALL, bin_y, bin_floor_z, (0.72,0.82,0.90), 15)
+box(g_bin, "Waste bin rear wall - 2mm", BIN_W-2*BIN_WALL, BIN_WALL, BIN_H,
+    bin_x+BIN_WALL, bin_y+BIN_L-BIN_WALL, bin_floor_z, (0.72,0.82,0.90), 15)
+
+lid_z = bin_floor_z + BIN_H + 3
+box(g_lid, "Lid panel - 3mm - closed position", BIN_W+12, BIN_L+12, LID_T,
+    bin_x-6, bin_y-6, lid_z, (0.10,0.18,0.25), 0)
+hinge = Part.makeCylinder(2.5, BIN_W+16,
+    App.Vector(bin_x-8,bin_y+BIN_L+1,lid_z+LID_T/2), App.Vector(1,0,0))
+feature(g_lid, "Lid hinge rod - placeholder", hinge, (0.75,0.75,0.78))
+
+front_y = -BODY_L/2 - 1
+box(g_electronics, "HC-SR04 module placeholder", 45, 8, 20,
+    -22.5, front_y, wall_z+105, (0.12,0.12,0.15))
+for x, side in [(-78,"Left"),(78,"Right")]:
+    box(g_electronics, side+" IR sensor placeholder", 18, 8, 18,
+        x-9, front_y, wall_z+100, (0.20,0.20,0.22))
+box(g_electronics, "16x2 LCD placeholder", 72, 5, 28,
+    -36, front_y-1, wall_z+45, (0.08,0.12,0.14))
+
+box(g_electronics, "Phone camera support post - concept", 5, 5, 65,
+    -2.5, -BODY_L/2+22, wall_z+BODY_H-5, (0.72,0.72,0.76))
+box(g_electronics, "Huawei Y6 II phone cradle - placeholder", 78, 12, 145,
+    -39, -BODY_L/2+12, wall_z+BODY_H+55, (0.18,0.18,0.20), 25)
+
+box(g_lid, "MG996R servo placeholder", 41, 21, 43,
+    BIN_W/2-48, bin_y+BIN_L-28, lid_z-48, (0.72,0.28,0.18))
+box(g_electronics, "Electronics mounting tray - 3mm concept", 115, 75, 3,
+    65, 35, wall_z+8, (0.32,0.48,0.60))
+box(g_electronics, "Battery pack placeholder", 95, 55, 38,
+    75, 45, wall_z+11, (0.20,0.24,0.28))
+
+doc.recompute()
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+out_path = "/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v02.FCStd"
+doc.recompute()
+doc.saveAs(out_path)
+print("Saved updated provisional layout: " + out_path)

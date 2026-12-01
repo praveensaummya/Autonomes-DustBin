@@ -1,0 +1,42 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v11.FCStd"
+d=App.openDocument(p)
+keep = [
+ "Upper garbage front wall with rectangular rocker opening - 2mm acrylic",
+ "Rocker opening left reinforcement","Rocker opening right reinforcement",
+ "Rocker opening top reinforcement","Rocker opening bottom reinforcement",
+ "Flat acrylic gate 55 degree UP-open reference pose",
+ "Left side trunnion pin - 8mm","Right side trunnion pin - 8mm",
+ "Left fixed pivot socket bracket","Right fixed pivot socket bracket",
+ "MG996R servo housing - mounted ABOVE gate",
+ "Upper servo mounting bridge - 3mm acrylic stack",
+ "Servo crank arm - above-gate linkage",
+ "Servo-to-gate connecting rod - closed position",
+ "Servo-to-gate connecting rod - UP-open reference",
+ "Servo crank arm - UP-open reference",
+ "Gate lower linkage clevis lug - attached to acrylic door",
+ "Gate lower linkage clevis pin"
+]
+for o in d.Objects:
+    if o.isDerivedFrom("App::DocumentObjectGroup"):
+        o.Visibility=True
+        o.ViewObject.Visibility=True
+    elif hasattr(o,"Shape"):
+        show = o.Label in keep
+        o.Visibility=show
+        o.ViewObject.Visibility=show
+        if o.Label == "Flat acrylic gate 55 degree UP-open reference pose":
+            o.ViewObject.Transparency=0
+            o.ViewObject.ShapeColor=(0.85,0.15,0.05)
+        elif "connecting rod - UP-open" in o.Label or "crank arm - UP-open" in o.Label:
+            o.ViewObject.Transparency=0
+            o.ViewObject.ShapeColor=(0.10,0.75,0.25)
+    elif hasattr(o,"Visibility"):
+        o.Visibility=False
+Gui.updateGui()
+v=Gui.activeDocument().activeView()
+v.viewAxonometric()
+v.fitAll()
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V11_Linkage_Detail_Open.png",1600,1200,"Current")
+print("V11 isolated linkage detail exported")

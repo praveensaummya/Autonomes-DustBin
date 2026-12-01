@@ -1,0 +1,58 @@
+import FreeCAD as App
+import FreeCADGui as Gui
+import time
+p="/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v04.FCStd"
+d=App.openDocument(p)
+v=Gui.activeDocument().activeView()
+
+def apply_visibility(prefixes, state):
+    for o in d.Objects:
+        if any(o.Label.startswith(x) for x in prefixes):
+            o.Visibility=state
+
+lower_hide = [
+ "Left outer side", "Right outer side", "Front fascia", "Rear service panel",
+ "Left divider support", "Right divider support", "Front divider support",
+ "Rear divider support", "Upper trash deck",
+ "Waste bin", "Lid panel", "Lid hinge", "MG996R servo",
+ "HC-SR04", "Left IR sensor", "Right IR sensor", "16x2 LCD",
+ "Phone camera", "Huawei Y6 II"
+]
+apply_visibility(lower_hide,False)
+Gui.updateGui()
+v.viewAxonometric()
+v.fitAll()
+Gui.updateGui()
+time.sleep(1)
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V04_Lower_Layer_preview.png",1600,1200,"Current")
+
+upper_hide = [
+ "Chassis floor", "Left Front RB0098", "Left Rear RB0098",
+ "Right Front RB0098", "Right Rear RB0098",
+ "Left Front RB0012", "Left Rear RB0012", "Right Front RB0012", "Right Rear RB0012",
+ "Left Front motor output", "Left Rear motor output",
+ "Right Front motor output", "Right Rear motor output",
+ "Battery mounting tray", "4S battery pack", "Electronics mounting tray",
+ "ESP32 controller", "BTS7960", "Power and BMS",
+ "HC-SR04", "Left IR sensor", "Right IR sensor", "16x2 LCD",
+ "Phone camera", "Huawei Y6 II"
+]
+apply_visibility(upper_hide,False)
+apply_visibility([
+ "Left outer side", "Right outer side", "Front fascia", "Rear service panel",
+ "Left divider support", "Right divider support", "Front divider support",
+ "Rear divider support", "Upper trash deck",
+ "Waste bin", "Lid panel", "Lid hinge", "MG996R servo"
+],True)
+Gui.updateGui()
+v.viewAxonometric()
+v.fitAll()
+Gui.updateGui()
+time.sleep(1)
+v.saveImage("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V04_Upper_Layer_preview.png",1600,1200,"Current")
+
+with open("/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/V04_Visibility_Check.txt","w") as f:
+    for o in d.Objects:
+        if o.Label in ["Left outer side - 2mm","Upper trash deck - 3mm removable divider","Waste bin floor - 2mm","4S battery pack placeholder - lower layer","ESP32 controller board placeholder"]:
+            f.write(o.Label+" = "+str(o.Visibility)+"\n")
+print("V04 previews exported")

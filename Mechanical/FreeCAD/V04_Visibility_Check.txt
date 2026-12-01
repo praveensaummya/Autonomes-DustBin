@@ -1,0 +1,5 @@
+Left outer side - 2mm = True
+Upper trash deck - 3mm removable divider = True
+Waste bin floor - 2mm = True
+4S battery pack placeholder - lower layer = False
+ESP32 controller board placeholder = False

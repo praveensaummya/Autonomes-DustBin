@@ -1,0 +1,523 @@
+# Autonomous Dustbin Rover - flat acrylic servo rocker door + phone-below-LCD layout v0.9
+# Dimensions in mm. RB0012 motor and RB0098 wheel envelopes updated from supplied catalogue specs.
+# Motor envelope is represented as a simplified gearbox + motor-can assembly.
+# Output shaft geometry is still a placeholder pending shaft measurement.
+
+import FreeCAD as App
+import Part
+import FreeCADGui as Gui
+
+# ---------------- PARAMETERS (mm) ----------------
+BASE_W = 280.0
+BASE_L = 320.0
+BASE_T = 3.0
+BODY_W = 280.0
+BODY_L = 320.0
+BODY_H = 190.0
+ACRYLIC_2 = 2.0
+
+MOTOR_LEN = 70.0       # RB0012 approx overall length
+MOTOR_W = 22.0         # RB0012 approx width
+MOTOR_H = 18.0         # RB0012 approx height
+MOTOR_CAN_LEN = 32.0   # visual split only; not a confirmed motor sub-dimension
+MOTOR_CAN_D = 18.0     # visual split only
+
+WHEEL_D = 65.0         # RB0098 catalogue approx diameter
+WHEEL_T = 26.0         # RB0098 catalogue approx width
+WHEEL_TRACK = 316.0    # wheel centre-to-centre, provisional
+AXLE_SPACING = 210.0   # front/rear wheel centre spacing, provisional
+MOTOR_TOP_GAP = 5.5
+DECK_Z = WHEEL_D/2 + MOTOR_H/2 + MOTOR_TOP_GAP
+BIN_W = 160.0
+BIN_L = 180.0
+BIN_H = 120.0
+BIN_WALL = 2.0
+LID_T = 3.0
+# -------------------------------------------------
+
+doc_name = "DustBin_Rover_Layout_v09"
+try:
+    old = App.getDocument(doc_name)
+    if old:
+        App.closeDocument(doc_name)
+except:
+    pass
+doc = App.newDocument(doc_name)
+
+def group(name):
+    return doc.addObject("App::DocumentObjectGroup", name.replace(" ", "_"))
+
+def box(group_obj, name, length, width, height, x, y, z, color, transparency=0):
+    obj = doc.addObject("PartDesign::Feature", name.replace(" ", "_"))
+    obj.Label = name
+    obj.Shape = Part.makeBox(length, width, height, App.Vector(x, y, z))
+    obj.addProperty("App::PropertyString", "MaterialNote", "Fabrication")
+    obj.MaterialNote = "Acrylic - provisional"
+    obj.addProperty("App::PropertyLength", "PanelThickness", "Fabrication")
+    obj.PanelThickness = height if height <= 3.01 else 0
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.12, 0.12, 0.12)
+    obj.ViewObject.Transparency = transparency
+    group_obj.addObject(obj)
+    return obj
+
+def feature(group_obj, name, shape, color, transparency=0):
+    obj = doc.addObject("PartDesign::Feature", name.replace(" ", "_"))
+    obj.Label = name
+    obj.Shape = shape
+    obj.ViewObject.ShapeColor = color
+    obj.ViewObject.LineColor = (0.08, 0.08, 0.08)
+    obj.ViewObject.Transparency = transparency
+    group_obj.addObject(obj)
+    return obj
+
+g_chassis = group("01 - Structural chassis - 3mm acrylic")
+g_shell = group("02 - Lower electronics enclosure and open-frame uprights")
+g_partition = group("03 - Flat trash floor and slim supports")
+g_bin = group("04 - Upper garbage compartment module")
+g_drive = group("05 - RB0012 motors and RB0098 wheels")
+g_electronics = group("06 - Lower rover electronics and user interface")
+g_lid = group("07 - Flat acrylic wall-mounted rocker door and servo")
+g_mount = group("08 - Removable upper garbage module attachment")
+
+# Coordinate convention: front is -Y; left/right are +/-X; floor is Z=0.
+wheel_z = WHEEL_D/2
+wheel_y_front = -AXLE_SPACING/2
+wheel_y_rear = AXLE_SPACING/2
+wheel_x_left = -WHEEL_TRACK/2
+wheel_x_right = WHEEL_TRACK/2
+
+# 3mm structural floor. Chassis floor is 5.5mm above the motor envelope; tyres sit on Z=0.
+box(g_chassis, "Chassis floor - 3mm acrylic", BASE_W, BASE_L, BASE_T,
+    -BASE_W/2, -BASE_L/2, DECK_Z, (0.22,0.42,0.62))
+
+# Minimal modern body: only the lower electronics bay has solid side walls.
+# Above the 3mm trash floor, four slim corner uprights and bag clips replace all perimeter walls.
+wall_z = DECK_Z + BASE_T
+TOP_Z = wall_z + BODY_H
+FRONT_Y = -BODY_L/2
+REAR_Y = BODY_L/2-ACRYLIC_2
+LOWER_BAY_TOP_Z = 100.0
+LOWER_BAY_H = LOWER_BAY_TOP_Z-wall_z
+POST_START_Z = LOWER_BAY_TOP_Z+3.0
+POST_H = TOP_Z-POST_START_Z
+POST_SIZE = 14.0
+
+# Lower enclosure panels (2mm acrylic) protect battery and control electronics.
+box(g_shell, "Left lower electronics side panel - 2mm", ACRYLIC_2, BODY_L, LOWER_BAY_H,
+    -BODY_W/2, FRONT_Y, wall_z, (0.14,0.30,0.43), 0)
+box(g_shell, "Right lower electronics side panel - 2mm", ACRYLIC_2, BODY_L, LOWER_BAY_H,
+    BODY_W/2-ACRYLIC_2, FRONT_Y, wall_z, (0.14,0.30,0.43), 0)
+box(g_shell, "Front sensor fascia - 2mm", BODY_W-2*ACRYLIC_2, ACRYLIC_2, LOWER_BAY_H,
+    -BODY_W/2+ACRYLIC_2, FRONT_Y, wall_z, (0.07,0.14,0.21), 0)
+box(g_shell, "Rear lower service panel - 2mm", BODY_W-2*ACRYLIC_2, ACRYLIC_2, LOWER_BAY_H,
+    -BODY_W/2+ACRYLIC_2, REAR_Y, wall_z, (0.07,0.14,0.21), 0)
+
+# Four laminated acrylic corner uprights support the bag and rear lid hinge.
+post_positions = [
+    ("Front left", -BODY_W/2+ACRYLIC_2, FRONT_Y+ACRYLIC_2),
+    ("Front right", BODY_W/2-ACRYLIC_2-POST_SIZE, FRONT_Y+ACRYLIC_2),
+    ("Rear left", -BODY_W/2+ACRYLIC_2, REAR_Y-POST_SIZE),
+    ("Rear right", BODY_W/2-ACRYLIC_2-POST_SIZE, REAR_Y-POST_SIZE)
+]
+for label, px, py in post_positions:
+    box(g_shell, label+" open-frame corner upright - built-up acrylic",
+        POST_SIZE, POST_SIZE, POST_H, px, py, POST_START_Z,
+        (0.10,0.20,0.29), 0)
+
+# Small inward-facing bag-retainer tabs at the four upper corners.
+clip_z = TOP_Z-18
+box(g_shell, "Front left bag retainer clip", 18, 8, 4,
+    -BODY_W/2+ACRYLIC_2+POST_SIZE, FRONT_Y+ACRYLIC_2+3, clip_z,
+    (0.05,0.44,0.60))
+box(g_shell, "Front right bag retainer clip", 18, 8, 4,
+    BODY_W/2-ACRYLIC_2-POST_SIZE-18, FRONT_Y+ACRYLIC_2+3, clip_z,
+    (0.05,0.44,0.60))
+box(g_shell, "Rear left bag retainer clip", 18, 8, 4,
+    -BODY_W/2+ACRYLIC_2+POST_SIZE, REAR_Y-POST_SIZE+3, clip_z,
+    (0.05,0.44,0.60))
+box(g_shell, "Rear right bag retainer clip", 18, 8, 4,
+    BODY_W/2-ACRYLIC_2-POST_SIZE-18, REAR_Y-POST_SIZE+3, clip_z,
+    (0.05,0.44,0.60))
+
+# Thin front accent strip on the lower enclosure only.
+box(g_shell, "Front status accent strip - 2mm", 112, 2, 5,
+    -56, FRONT_Y-2, wall_z+8, (0.05,0.45,0.62), 0)
+
+# Intermediate partition: separates the lower electronics/battery bay from upper trash bay.
+# 2mm acrylic perimeter ledges support a removable 3mm flat divider.
+PARTITION_SUPPORT_Z = 98.0
+UPPER_DECK_Z = 100.0
+box(g_partition, "Left divider support rail - 2mm", 12, BODY_L-4, 2,
+    -BODY_W/2+ACRYLIC_2, -BODY_L/2+ACRYLIC_2, PARTITION_SUPPORT_Z,
+    (0.72,0.55,0.24))
+box(g_partition, "Right divider support rail - 2mm", 12, BODY_L-4, 2,
+    BODY_W/2-ACRYLIC_2-12, -BODY_L/2+ACRYLIC_2, PARTITION_SUPPORT_Z,
+    (0.72,0.55,0.24))
+box(g_partition, "Front divider support rail - 2mm", BODY_W-28, 12, 2,
+    -BODY_W/2+14, -BODY_L/2+ACRYLIC_2, PARTITION_SUPPORT_Z,
+    (0.72,0.55,0.24))
+box(g_partition, "Rear divider support rail - 2mm", BODY_W-28, 12, 2,
+    -BODY_W/2+14, BODY_L/2-ACRYLIC_2-14, PARTITION_SUPPORT_Z,
+    (0.72,0.55,0.24))
+# Upper garbage module floor: M4 clearance holes plus two alignment-pin holes and one cable pass-through.
+MODULE_BOLT_POINTS = [(-116.0,-132.0),(116.0,-132.0),(-116.0,132.0),(116.0,132.0)]
+LOCATOR_POINTS = [(0.0,-145.0),(0.0,145.0)]
+deck_shape = Part.makeBox(BODY_W-8, BODY_L-8, 3,
+    App.Vector(-BODY_W/2+4, -BODY_L/2+4, UPPER_DECK_Z))
+for hx,hy in MODULE_BOLT_POINTS:
+    deck_shape = deck_shape.cut(Part.makeCylinder(2.3,5,
+        App.Vector(hx,hy,UPPER_DECK_Z-1),App.Vector(0,0,1)))
+for hx,hy in LOCATOR_POINTS:
+    deck_shape = deck_shape.cut(Part.makeCylinder(3.3,5,
+        App.Vector(hx,hy,UPPER_DECK_Z-1),App.Vector(0,0,1)))
+CABLE_PORT = (-92.0,112.0)
+deck_shape = deck_shape.cut(Part.makeCylinder(7.0,5,
+    App.Vector(CABLE_PORT[0],CABLE_PORT[1],UPPER_DECK_Z-1),App.Vector(0,0,1)))
+feature(g_partition, "Upper garbage module floor - 3mm acrylic with mounting holes",
+        deck_shape, (0.36,0.50,0.66))
+
+# Two narrow longitudinal acrylic web stiffeners support the trash floor without
+# creating solid partition walls through the lower electronics compartment.
+for rail_name, rail_x in [("Left slim deck stiffener - 3mm", -18.0),
+                          ("Right slim deck stiffener - 3mm", 15.0)]:
+    rail = Part.makeBox(3, BODY_L-32, 18,
+        App.Vector(rail_x, -BODY_L/2+16, UPPER_DECK_Z-18))
+    feature(g_partition, rail_name, rail, (0.42,0.38,0.25))
+
+# ---- DETACHABLE UPPER GARBAGE MODULE TO LOWER ROVER INTERFACE ----
+# Four bolted mounting pads/L-brackets support the removable garbage module.
+def hex_prism(cx, cy, z0, across_corner_radius, height):
+    pts=[]
+    for k in range(6):
+        import math
+        ang=math.radians(60*k+30)
+        pts.append(App.Vector(cx+across_corner_radius*math.cos(ang),
+                              cy+across_corner_radius*math.sin(ang),z0))
+    wire=Part.makePolygon(pts+[pts[0]])
+    return Part.Face(Part.Wire(wire.Edges)).extrude(App.Vector(0,0,height))
+
+for idx,(mx,my) in enumerate(MODULE_BOLT_POINTS):
+    # Receiver pad below the divider and an upright leg against the lower side wall.
+    pad_box=Part.makeBox(36,30,6,App.Vector(mx-18,my-15,94))
+    pad_hole=Part.makeCylinder(2.3,8,App.Vector(mx,my,93),App.Vector(0,0,1))
+    pad=pad_box.cut(pad_hole)
+    if mx < 0:
+        leg=Part.makeBox(3,30,26,App.Vector(-138,my-15,74))
+        leg_hole=Part.makeCylinder(2.3,5,App.Vector(-139,my,84),App.Vector(1,0,0))
+    else:
+        leg=Part.makeBox(3,30,26,App.Vector(135,my-15,74))
+        leg_hole=Part.makeCylinder(2.3,5,App.Vector(134,my,84),App.Vector(1,0,0))
+    leg=leg.cut(leg_hole)
+    feature(g_mount,"Lower rover receiver L-bracket "+str(idx+1),pad.fuse(leg),
+            (0.56,0.58,0.62))
+
+    # M4 removable bolt, head, washer and nut shown as simplified hardware.
+    shank=Part.makeCylinder(2.0,14,App.Vector(mx,my,89),App.Vector(0,0,1))
+    head=Part.makeCylinder(4.0,3,App.Vector(mx,my,103),App.Vector(0,0,1))
+    washer=Part.makeCylinder(6.0,1,App.Vector(mx,my,102),App.Vector(0,0,1)).cut(
+        Part.makeCylinder(2.2,2,App.Vector(mx,my,101.5),App.Vector(0,0,1)))
+    nut=hex_prism(mx,my,90,4.0,4.0).cut(
+        Part.makeCylinder(2.0,5,App.Vector(mx,my,88.5),App.Vector(0,0,1)))
+    feature(g_mount,"M4 removable module bolt "+str(idx+1),shank.fuse(head),
+            (0.72,0.74,0.77))
+    feature(g_mount,"M4 washer "+str(idx+1),washer,(0.72,0.74,0.77))
+    feature(g_mount,"M4 nyloc nut placeholder "+str(idx+1),nut,(0.36,0.38,0.40))
+
+    # One M3 side screw fixes each receiver bracket to the lower rover side wall.
+    if mx < 0:
+        side_head=Part.makeCylinder(3.2,2.0,App.Vector(-144,my,84),App.Vector(1,0,0))
+        side_shank=Part.makeCylinder(1.5,9.0,App.Vector(-142,my,84),App.Vector(1,0,0))
+    else:
+        side_head=Part.makeCylinder(3.2,2.0,App.Vector(144,my,84),App.Vector(-1,0,0))
+        side_shank=Part.makeCylinder(1.5,9.0,App.Vector(142,my,84),App.Vector(-1,0,0))
+    feature(g_mount,"M3 receiver bracket side fixing screw "+str(idx+1),
+            side_head.fuse(side_shank),(0.70,0.72,0.75))
+
+# Two dowels locate the upper module accurately before bolts are tightened.
+for idx,(lx,ly) in enumerate(LOCATOR_POINTS):
+    boss=Part.makeBox(18,18,6,App.Vector(lx-9,ly-9,94))
+    boss=boss.cut(Part.makeCylinder(3.3,8,App.Vector(lx,ly,93),App.Vector(0,0,1)))
+    feature(g_mount,"Lower alignment-pin receiver boss "+str(idx+1),boss,
+            (0.56,0.58,0.62))
+    pin=Part.makeCylinder(3.0,13,App.Vector(lx,ly,90),App.Vector(0,0,1))
+    feature(g_mount,"Upper module 6mm locating dowel "+str(idx+1),pin,
+            (0.76,0.78,0.80))
+
+# Neoprene-like perimeter gasket seals the lower electronics bay from the trash floor.
+gasket_outer=Part.makeBox(BODY_W-8,BODY_L-8,2,
+    App.Vector(-BODY_W/2+4,-BODY_L/2+4,98))
+gasket_inner=Part.makeBox(BODY_W-28,BODY_L-28,4,
+    App.Vector(-BODY_W/2+14,-BODY_L/2+14,97))
+gasket=gasket_outer.cut(gasket_inner)
+for hx,hy in MODULE_BOLT_POINTS:
+    gasket=gasket.cut(Part.makeCylinder(2.6,4,App.Vector(hx,hy,97),App.Vector(0,0,1)))
+for hx,hy in LOCATOR_POINTS:
+    gasket=gasket.cut(Part.makeCylinder(3.5,4,App.Vector(hx,hy,97),App.Vector(0,0,1)))
+gasket=gasket.cut(Part.makeCylinder(7.2,4,App.Vector(CABLE_PORT[0],CABLE_PORT[1],97),App.Vector(0,0,1)))
+feature(g_mount,"2mm perimeter isolation gasket - upper module interface",
+        gasket,(0.10,0.12,0.14),15)
+
+# Cable gland passes servo/sensor wiring through the divider; unplug connector before lifting module.
+gland_outer=Part.makeCylinder(7.0,5,App.Vector(CABLE_PORT[0],CABLE_PORT[1],100),App.Vector(0,0,1))
+gland_inner=Part.makeCylinder(4.8,7,App.Vector(CABLE_PORT[0],CABLE_PORT[1],99),App.Vector(0,0,1))
+feature(g_mount,"Cable pass-through grommet - 14mm OD",gland_outer.cut(gland_inner),
+        (0.12,0.13,0.15))
+box(g_mount,"Lower-side 6-way quick-disconnect connector placeholder",24,14,10,
+    CABLE_PORT[0]-12,CABLE_PORT[1]-7,82,(0.18,0.22,0.26))
+box(g_mount,"Upper-side connector plug placeholder",20,12,8,
+    CABLE_PORT[0]-10,CABLE_PORT[1]-6,104,(0.20,0.24,0.29))
+
+# Four RB0098 wheel placeholders: 65mm OD x 26mm wide, shaft axis along X.
+for side, x in [("Left", wheel_x_left), ("Right", wheel_x_right)]:
+    for axle, y in [("Front", wheel_y_front), ("Rear", wheel_y_rear)]:
+        base_x = x - WHEEL_T/2
+        sh = Part.makeCylinder(WHEEL_D/2, WHEEL_T)
+        sh.rotate(App.Vector(0,0,0), App.Vector(0,1,0), 90)
+        sh.translate(App.Vector(base_x, y, wheel_z))
+        feature(g_drive, side+" "+axle+" RB0098 wheel - 65x26 placeholder",
+                sh, (0.12,0.12,0.14))
+
+# Four RB0012 motors. Overall envelope: approx 70 x 22 x 18mm.
+# Each assembly is placed inside the side wall, aligned to its wheel axle.
+# The 32mm cylindrical can is a visual split only; the exact gearbox/can boundary is unverified.
+for side, sx in [("Left",-1), ("Right",1)]:
+    motor_x = BODY_W/2 - ACRYLIC_2 - MOTOR_W - 1.0 if sx > 0 else -BODY_W/2 + ACRYLIC_2 + 1.0
+    outer_x = motor_x + MOTOR_W if sx > 0 else motor_x
+    for axle, y in [("Front",wheel_y_front), ("Rear",wheel_y_rear)]:
+        gear_y = y - (MOTOR_LEN-MOTOR_CAN_LEN)/2
+        can_y = y - (MOTOR_LEN-MOTOR_CAN_LEN)/2 - MOTOR_CAN_LEN
+        z0 = wheel_z - MOTOR_H/2
+        gear_len = MOTOR_LEN-MOTOR_CAN_LEN
+        gearbox = Part.makeBox(MOTOR_W, gear_len, MOTOR_H,
+                               App.Vector(motor_x, gear_y, z0))
+        feature(g_drive, side+" "+axle+" RB0012 gearbox envelope",
+                gearbox, (0.88,0.72,0.12))
+        can_axis_x = motor_x + MOTOR_W/2
+        can = Part.makeCylinder(MOTOR_CAN_D/2, MOTOR_CAN_LEN,
+                                App.Vector(can_axis_x, can_y, wheel_z),
+                                App.Vector(0,1,0))
+        feature(g_drive, side+" "+axle+" RB0012 motor can envelope",
+                can, (0.58,0.58,0.60))
+        # Generic 5mm-radius axle coupling placeholder; shaft length/diameter not confirmed.
+        if sx > 0:
+            shaft_base = App.Vector(outer_x, y, wheel_z)
+        else:
+            shaft_base = App.Vector(outer_x-8.0, y, wheel_z)
+        shaft = Part.makeCylinder(2.5, 8.0, shaft_base, App.Vector(1,0,0))
+        feature(g_drive, side+" "+axle+" motor output shaft - placeholder",
+                shaft, (0.78,0.78,0.80))
+
+# ---- FLAT ACRYLIC WALL-MOUNTED ROCKER DOOR WITH SERVO ----
+# Door is a flat 3mm acrylic plate. It pivots inward on two side pins in the
+# upper garbage compartment front wall. No curved flap, no dome.
+UPPER_WALL_Z=UPPER_DECK_Z+3
+UPPER_WALL_H=TOP_Z-UPPER_WALL_Z
+WALL_Y=FRONT_Y
+WALL_T=2.0
+WALL_X0=-BODY_W/2+2
+WALL_W=BODY_W-4
+
+APERTURE_W=126.0
+APERTURE_H=82.0
+APERTURE_X0=-APERTURE_W/2
+APERTURE_Z0=146.0
+aperture=Part.makeBox(APERTURE_W,WALL_T+4,APERTURE_H,
+    App.Vector(APERTURE_X0,WALL_Y-2,APERTURE_Z0))
+front_wall=Part.makeBox(WALL_W,WALL_T,UPPER_WALL_H,
+    App.Vector(WALL_X0,WALL_Y,UPPER_WALL_Z)).cut(aperture)
+feature(g_bin,"Upper garbage front wall with rectangular rocker opening - 2mm acrylic",
+        front_wall,(0.07,0.15,0.22))
+
+# 2mm acrylic reinforcement plates around opening distribute pivot and push loads.
+trim_y=WALL_Y-2
+feature(g_bin,"Rocker opening left reinforcement",Part.makeBox(7,4,APERTURE_H+12,
+    App.Vector(APERTURE_X0-7,trim_y,APERTURE_Z0-6)),(0.05,0.36,0.50))
+feature(g_bin,"Rocker opening right reinforcement",Part.makeBox(7,4,APERTURE_H+12,
+    App.Vector(APERTURE_X0+APERTURE_W,trim_y,APERTURE_Z0-6)),(0.05,0.36,0.50))
+feature(g_bin,"Rocker opening top reinforcement",Part.makeBox(APERTURE_W+14,4,7,
+    App.Vector(APERTURE_X0-7,trim_y,APERTURE_Z0+APERTURE_H)),(0.05,0.36,0.50))
+feature(g_bin,"Rocker opening bottom reinforcement",Part.makeBox(APERTURE_W+14,4,7,
+    App.Vector(APERTURE_X0-7,trim_y,APERTURE_Z0-7)),(0.05,0.36,0.50))
+
+# Flat removable acrylic door overlaps the aperture by 2mm on every side.
+DOOR_W=APERTURE_W+4.0
+DOOR_H=APERTURE_H+4.0
+DOOR_T=3.0
+PIVOT_Y=WALL_Y-1.5
+PIVOT_Z=APERTURE_Z0+APERTURE_H/2
+door_plate=Part.makeBox(DOOR_W,DOOR_T,DOOR_H,
+    App.Vector(-DOOR_W/2,PIVOT_Y-DOOR_T/2,APERTURE_Z0-2))
+door_obj=feature(g_lid,"Flat rocker door - 3mm acrylic - closed position",
+        door_plate,(0.045,0.052,0.062),0)
+door_obj.addProperty("App::PropertyLength","AcrylicThickness","Door")
+door_obj.AcrylicThickness=3.0
+door_obj.addProperty("App::PropertyString","DoorMaterial","Door")
+door_obj.DoorMaterial="3mm acrylic sheet"
+
+# Pivot carriers clamp to the side edges of the flat sheet. Pins project into sockets.
+for label,px in [("Left",-DOOR_W/2-8.0),("Right",DOOR_W/2-4.0)]:
+    tab_x=px+4.0 if label=="Left" else px-4.0
+    tab=Part.makeBox(8.0,14.0,14.0,
+        App.Vector(tab_x,PIVOT_Y-7.0,PIVOT_Z-7.0))
+    feature(g_lid,label+" acrylic door pivot carrier block",tab,(0.10,0.17,0.24))
+left_pin=Part.makeCylinder(4.0,12.0,
+    App.Vector(-DOOR_W/2-8.0,PIVOT_Y,PIVOT_Z),App.Vector(1,0,0))
+right_pin=Part.makeCylinder(4.0,12.0,
+    App.Vector(DOOR_W/2-4.0,PIVOT_Y,PIVOT_Z),App.Vector(1,0,0))
+feature(g_lid,"Left side trunnion pin - 8mm",left_pin,(0.72,0.74,0.77))
+feature(g_lid,"Right side trunnion pin - 8mm",right_pin,(0.72,0.74,0.77))
+
+# Fixed socket blocks and standoff brackets attach to the reinforced wall edges.
+for label,sx in [("Left",-DOOR_W/2-14.0),("Right",DOOR_W/2+2.0)]:
+    socket=Part.makeBox(12.0,18.0,18.0,
+        App.Vector(sx,PIVOT_Y-9.0,PIVOT_Z-9.0))
+    bore=Part.makeCylinder(4.6,14.0,
+        App.Vector(sx-1.0,PIVOT_Y,PIVOT_Z),App.Vector(1,0,0))
+    socket=socket.cut(bore)
+    feature(g_lid,label+" fixed pivot socket bracket",socket,(0.78,0.30,0.07))
+    # Bracket arm returns to the front wall, outside the door aperture.
+    arm_x=sx+2.0 if label=="Left" else sx+8.0
+    arm=Part.makeBox(4.0,28.0,12.0,
+        App.Vector(arm_x,WALL_Y+1.0,PIVOT_Z-6.0))
+    feature(g_lid,label+" pivot bracket wall standoff",arm,(0.10,0.18,0.25))
+
+# Two M3 fasteners secure each pivot bracket to the reinforced acrylic wall.
+for label,xpos in [("Left",-DOOR_W/2-9.0),("Right",DOOR_W/2+5.0)]:
+    for zoff in [-5.0,5.0]:
+        screw=Part.makeCylinder(1.5,8.0,
+            App.Vector(xpos,WALL_Y-2.0,PIVOT_Z+zoff),App.Vector(0,1,0))
+        head=Part.makeCylinder(3.0,2.0,
+            App.Vector(xpos,WALL_Y-2.0,PIVOT_Z+zoff),App.Vector(0,1,0))
+        feature(g_lid,label+" pivot bracket M3 wall screw",
+            screw.fuse(head),(0.68,0.70,0.73))
+
+# Steel ballast rod fixed to the lower edge of the flat door shifts its centre of mass
+# below the pivot. Ballast mass/location remains adjustable after a gravity test.
+ballast=Part.makeCylinder(3.5,110.0,
+    App.Vector(-55.0,PIVOT_Y,APERTURE_Z0+5.0),App.Vector(1,0,0))
+feature(g_lid,"Flat door lower-edge adjustable gravity ballast - steel rod",
+        ballast,(0.55,0.57,0.60))
+
+# MG996R servo is mounted beside the door on the inside of the same wall.
+# Servo output axis is arranged coaxially with the horizontal rocker pivot.
+servo_case=Part.makeBox(41.0,22.0,43.0,
+    App.Vector(-134.0,PIVOT_Y-11.0,PIVOT_Z-21.5))
+feature(g_lid,"MG996R servo housing - wall mounted left side",servo_case,(0.72,0.28,0.18))
+for zoff in [-17.0,17.0]:
+    rail=Part.makeBox(40.0,30.0,4.0,
+        App.Vector(-134.0,WALL_Y+2.0,PIVOT_Z+zoff-2.0))
+    feature(g_lid,"Servo wall mounting bracket",rail,(0.12,0.22,0.30))
+servo_shaft=Part.makeCylinder(3.0,9.0,
+    App.Vector(-93.0,PIVOT_Y,PIVOT_Z),App.Vector(1,0,0))
+servo_coupler=Part.makeCylinder(6.0,16.0,
+    App.Vector(-85.0,PIVOT_Y,PIVOT_Z),App.Vector(1,0,0))
+feature(g_lid,"Servo output shaft - horizontal pivot axis",servo_shaft,
+        (0.75,0.76,0.78))
+feature(g_lid,"Servo-to-flat-door coupling hub",servo_coupler,
+        (0.16,0.18,0.21))
+
+# Stops and replaceable soft seal protect the flat acrylic door at the opening.
+for label,z in [("upper",APERTURE_Z0+APERTURE_H-4),("lower",APERTURE_Z0+4)]:
+    stop=Part.makeBox(10.0,8.0,8.0,
+        App.Vector(-5.0,WALL_Y+3.0,z-4.0))
+    feature(g_lid,label+" flat-door travel stop",stop,(0.10,0.12,0.14))
+seal=Part.makeBox(APERTURE_W,2.0,3.0,
+    App.Vector(-APERTURE_W/2,WALL_Y-2.0,APERTURE_Z0-1.5))
+feature(g_lid,"Flat door aperture soft seal - replaceable strip",seal,
+        (0.12,0.13,0.14))
+
+# Hidden 35-degree inward-open reference pose. Upper edge moves into the bin (+Y).
+open_pose=door_plate.copy()
+open_pose.rotate(App.Vector(0,PIVOT_Y,PIVOT_Z),App.Vector(1,0,0),-35.0)
+open_obj=feature(g_lid,"Flat acrylic door 35 degree inward-open reference pose",
+    open_pose,(0.08,0.10,0.12),78)
+open_obj.Visibility=False
+
+# FRONT USER INTERFACE: LCD is above the phone; the phone is mounted landscape below it.
+# LCD is mounted in the upper front wall strip, between the rocker opening and divider.
+front_y = FRONT_Y - 1
+box(g_electronics, "16x2 LCD display - above phone", 72, 5, 28,
+    -36, front_y-5, 108, (0.08,0.12,0.14))
+
+# HC-SR04 sits to the right of the LCD. IR proximity sensors sit outside the phone width.
+box(g_electronics, "HC-SR04 module placeholder", 45, 8, 20,
+    72, front_y-2, 112, (0.12,0.12,0.15))
+box(g_electronics, "Left IR sensor placeholder", 18, 8, 18,
+    -125, front_y, wall_z+16, (0.20,0.20,0.22))
+box(g_electronics, "Right IR sensor placeholder", 18, 8, 18,
+    108, front_y, wall_z+16, (0.20,0.20,0.22))
+
+# Huawei Y6 II phone is held horizontally below the LCD, with its screen facing forward.
+# Approximate envelope only; measure the actual phone and case before drilling.
+PHONE_W=145.0
+PHONE_H=70.0
+PHONE_T=9.0
+PHONE_X0=-PHONE_W/2
+PHONE_Z0=24.0
+PHONE_Y0=FRONT_Y-15.0
+phone_case=Part.makeBox(PHONE_W,PHONE_T,PHONE_H,
+    App.Vector(PHONE_X0,PHONE_Y0,PHONE_Z0))
+feature(g_electronics,"Huawei Y6 II phone body - landscape below LCD",
+        phone_case,(0.18,0.20,0.23))
+phone_screen=Part.makeBox(PHONE_W-6.0,0.8,PHONE_H-6.0,
+    App.Vector(PHONE_X0+3.0,PHONE_Y0-0.8,PHONE_Z0+3.0))
+feature(g_electronics,"Phone front glass/screen placeholder",
+        phone_screen,(0.035,0.045,0.055))
+
+# Removable phone cradle: 3mm back plate, side guides and lower/upper retaining lips.
+backplate=Part.makeBox(PHONE_W+8.0,3.0,PHONE_H+8.0,
+    App.Vector(PHONE_X0-4.0,PHONE_Y0+PHONE_T,PHONE_Z0-4.0))
+feature(g_electronics,"Phone cradle backplate - 3mm acrylic",
+        backplate,(0.34,0.40,0.48))
+for label,sx in [("Left",-PHONE_W/2-4.0),("Right",PHONE_W/2)]:
+    side_rail=Part.makeBox(4.0,PHONE_T+12.0,PHONE_H+2.0,
+        App.Vector(sx,PHONE_Y0-3.0,PHONE_Z0-1.0))
+    feature(g_electronics,label+" phone cradle side guide",
+        side_rail,(0.10,0.16,0.23))
+bottom_lip=Part.makeBox(PHONE_W+8.0,PHONE_T+12.0,4.0,
+    App.Vector(PHONE_X0-4.0,PHONE_Y0-3.0,PHONE_Z0-4.0))
+feature(g_electronics,"Phone cradle lower support lip",
+        bottom_lip,(0.10,0.16,0.23))
+for sx in [-58.0,48.0]:
+    top_clip=Part.makeBox(10.0,PHONE_T+8.0,4.0,
+        App.Vector(sx,PHONE_Y0-2.0,PHONE_Z0+PHONE_H-1.0))
+    feature(g_electronics,"Phone upper retaining clip",
+        top_clip,(0.10,0.16,0.23))
+
+# Two mounting arms bolt the phone cradle to the lower front fascia.
+for sx in [-78.0,72.0]:
+    arm=Part.makeBox(6.0,14.0,48.0,
+        App.Vector(sx,FRONT_Y-4.0,48.0))
+    feature(g_electronics,"Phone cradle mounting arm - acrylic",
+        arm,(0.12,0.20,0.28))
+    for zoff in [58.0,88.0]:
+        screw=Part.makeCylinder(1.5,8.0,
+            App.Vector(sx+3.0,FRONT_Y-4.0,zoff),App.Vector(0,1,0))
+        feature(g_electronics,"Phone cradle M3 mounting screw",
+            screw,(0.70,0.72,0.75))
+
+# LOWER LAYER: battery and control electronics mounted on separate trays above the chassis floor.
+# Chassis floor top is wall_z=50; battery top is Z=93, leaving 7mm to divider underside Z=100.
+box(g_electronics, "Battery mounting tray - 3mm", 65, 105, 3,
+    -105, -55, wall_z+2, (0.32,0.48,0.60))
+box(g_electronics, "4S battery pack placeholder - lower layer", 55, 95, 38,
+    -100, -50, wall_z+5, (0.20,0.24,0.28))
+box(g_electronics, "Electronics mounting tray - 3mm", 105, 105, 3,
+    5, -55, wall_z+2, (0.32,0.48,0.60))
+box(g_electronics, "ESP32 controller board placeholder", 55, 30, 12,
+    12, -48, wall_z+5, (0.12,0.35,0.24))
+box(g_electronics, "BTS7960 motor driver A placeholder", 48, 45, 14,
+    64, -48, wall_z+5, (0.22,0.24,0.28))
+box(g_electronics, "BTS7960 motor driver B placeholder", 48, 45, 14,
+    64, 4, wall_z+5, (0.22,0.24,0.28))
+box(g_electronics, "Power and BMS module placeholder", 45, 32, 10,
+    12, 8, wall_z+5, (0.55,0.32,0.18))
+
+doc.recompute()
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+out_path = "/home/rouger/Documents/PlatformIO/Projects/Autonomes DustBin/Mechanical/FreeCAD/DustBin_Rover_Layout_v09.FCStd"
+doc.recompute()
+doc.saveAs(out_path)
+print("Saved updated provisional layout: " + out_path)
