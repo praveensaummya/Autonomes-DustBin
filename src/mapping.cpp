@@ -1,15 +1,23 @@
 #include "mapping.h"
 #include "odometry.h"
 #include <ArduinoJson.h>
+#include <LittleFS.h>
 
 static bool mapping = false;
 static JsonDocument doc;
 static JsonArray pts;
 
 void initMapping() {
+  LittleFS.begin(true);
   doc.clear();
   pts = doc["path"].to<JsonArray>();
   mapping = false;
+  File f = LittleFS.open("/map.json", "r");
+  if (f) {
+    deserializeJson(doc, f);
+    pts = doc["path"].to<JsonArray>();
+    f.close();
+  }
 }
 
 void startMapping() {
@@ -19,7 +27,11 @@ void startMapping() {
   mapping = true;
 }
 
-void stopMapping() { mapping = false; }
+void stopMapping() {
+  mapping = false;
+  File f = LittleFS.open("/map.json", "w");
+  if (f) { serializeJson(doc, f); f.close(); }
+}
 
 bool isMapping() { return mapping; }
 

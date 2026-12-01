@@ -16,3 +16,6 @@ app/android/app/build/
 
 # OS
 .DS_Store
+
+mounted_app/build/
+mounted_app/.dart_tool/

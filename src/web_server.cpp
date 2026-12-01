@@ -254,6 +254,18 @@ static void handleMappingStart() { startMapping(); server.send(200, "text/plain"
 static void handleMappingStop() { stopMapping(); server.send(200, "text/plain", "Mapping stopped"); }
 static void handleMap() { server.send(200, "application/json", getMapJson()); }
 
+static void handleReturnHome() { setTarget(0, 0); server.send(200, "text/plain", "Returning home"); }
+
+static void handleWaypoint() {
+  if (server.hasArg("x") && server.hasArg("y")) {
+    addWaypoint(server.arg("x").toFloat(), server.arg("y").toFloat());
+    server.send(200, "text/plain", "Waypoint added");
+  } else {
+    server.send(400, "text/plain", "Missing x/y");
+  }
+}
+static void handleWaypointsClear() { clearWaypoints(); server.send(200, "text/plain", "Cleared"); }
+
 void initWebServer() {
   preferences.begin("rover", false);
   roverMode = modeFromString(preferences.getString("roverMode", "manual"));
@@ -277,6 +289,9 @@ void initWebServer() {
   server.on("/goto", handleGoto);
   server.on("/nav-cancel", handleNavCancel);
   server.on("/nav-status", handleNavStatus);
+  server.on("/return-home", handleReturnHome);
+  server.on("/waypoint", handleWaypoint);
+  server.on("/waypoints-clear", handleWaypointsClear);
   server.on("/mapping-start", handleMappingStart);
   server.on("/mapping-stop", handleMappingStop);
   server.on("/map", handleMap);

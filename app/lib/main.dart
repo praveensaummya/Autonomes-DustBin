@@ -27,6 +27,8 @@ class _ControlPageState extends State<ControlPage> {
   final TextEditingController _ipCtrl = TextEditingController(text: '192.168.4.1');
   WebSocketChannel? _ws;
   String _telem = 'disconnected';
+  double roomW = 5.0, roomH = 5.0;
+  Offset? home;
   CameraController? _cam;
 
   String get base => 'http://${_ipCtrl.text}';
@@ -81,7 +83,29 @@ class _ControlPageState extends State<ControlPage> {
               ElevatedButton(onPressed: () => cmd('/left'), child: const Icon(FontAwesomeIcons.arrowLeft)),
               ElevatedButton(onPressed: () => cmd('/right'), child: const Icon(FontAwesomeIcons.arrowRight)),
               ElevatedButton(onPressed: () => cmd('/backward'), child: const Icon(FontAwesomeIcons.arrowDown)),
+              ElevatedButton(onPressed: () => cmd('/mapping-start'), child: const Icon(FontAwesomeIcons.play)),
+              ElevatedButton(onPressed: () => cmd('/mapping-stop'), child: const Icon(FontAwesomeIcons.stop)),
+              ElevatedButton(onPressed: () => cmd('/return-home'), child: const Icon(FontAwesomeIcons.house)),
             ]),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Row(children: [
+                Expanded(child: TextField(decoration: const InputDecoration(labelText: 'Room W (m)'), keyboardType: TextInputType.number, onChanged: (v)=>setState(()=>roomW=double.tryParse(v)??roomW))),
+                const SizedBox(width: 8),
+                Expanded(child: TextField(decoration: const InputDecoration(labelText: 'Room H (m)'), keyboardType: TextInputType.number, onChanged: (v)=>setState(()=>roomH=double.tryParse(v)??roomH))),
+              ]),
+            ),
+            GestureDetector(
+              onTapDown: (d) {
+                final box = context.findRenderObject() as RenderBox;
+                final pos = box.globalToLocal(d.globalPosition);
+                setState(() => home = pos);
+              },
+              child: CustomPaint(
+                size: Size(300, 300 * (roomH/roomW).clamp(0.5,2.0)),
+                painter: _MapPainter(roomW, roomH, home),
+              ),
+            ),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(8),
@@ -92,4 +116,27 @@ class _ControlPageState extends State<ControlPage> {
       ),
     );
   }
+}
+
+
+class _MapPainter extends CustomPainter {
+  final double w, h;
+  final Offset? home;
+  _MapPainter(this.w, this.h, this.home);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()..color = Colors.grey.shade700..strokeWidth = 1;
+    for (int i = 0; i <= 10; i++) {
+      final x = size.width * i / 10;
+      final y = size.height * i / 10;
+      canvas.drawLine(Offset(x,0), Offset(x,size.height), p);
+      canvas.drawLine(Offset(0,y), Offset(size.width,y), p);
+    }
+    if (home != null) {
+      final pp = Paint()..color = Colors.green;
+      canvas.drawCircle(home!, 6, pp);
+    }
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
 }
