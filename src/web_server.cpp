@@ -6,11 +6,18 @@
 #include "lid.h"
 #include "lcd_display.h"
 #include "imu.h"
+#include "encoders.h"
+#include "odometry.h"
+#include "navigation.h"
+#include "mapping.h"
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
+#include <WebSocketsServer.h>
 
 static WebServer server(80);
+static WebSocketsServer webSocket(81);
+static unsigned long lastWsBroadcast = 0;
 static Preferences preferences;
 
 static void handleSetMode() {
@@ -61,6 +68,7 @@ static void handleSensors() {
           ",\"ax\":" + String(imu.ax, 3) + ",\"ay\":" + String(imu.ay, 3) + ",\"az\":" + String(imu.az, 3) +
           ",\"gx\":" + String(imu.gx, 3) + ",\"gy\":" + String(imu.gy, 3) + ",\"gz\":" + String(imu.gz, 3) +
           ",\"temp\":" + String(imu.temp, 2) + "}";
+  json += ",\"enc\":{" + String("\"left\":") + String(getLeftTicks()) + ",\"right\":" + String(getRightTicks()) + "}";
   json += "}";
   server.send(200, "application/json", json);
 }
@@ -168,6 +176,84 @@ static void handleRoot() {
   server.send(200, "text/html", html);
 }
 
+static void handlePose() {
+  Pose p = getPose();
+  String json = "{";
+  json += "\"x\":" + String(p.x, 2) + ",";
+  json += "\"y\":" + String(p.y, 2) + ",";
+  json += "\"theta\":" + String(p.theta, 4) + ",";
+  json += "\"leftTicks\":" + String(getLeftTicks()) + ",";
+  json += "\"rightTicks\":" + String(getRightTicks());
+  json += "}";
+  server.send(200, "application/json", json);
+}
+
+static void handleGoto() {
+  if (server.hasArg("x") && server.hasArg("y")) {
+    setTarget(server.arg("x").toFloat(), server.arg("y").toFloat());
+    server.send(200, "text/plain", "Navigating");
+  } else {
+    server.send(400, "text/plain", "Missing x/y");
+  }
+}
+static void handleNavCancel() { cancelNavigation(); server.send(200, "text/plain", "Cancelled"); }
+static void handleNavStatus() {
+  String json = "{\"navigating\":" + String(isNavigating() ? "true" : "false") +
+                ",\"reached\":" + String(isTargetReached() ? "true" : "false") + "}";
+  server.send(200, "application/json", json);
+}
+
+static void handleControl() {
+  String html = "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">";
+  html += "<style>body{margin:0;background:#111;color:#eee;font-family:sans-serif;text-align:center}";
+  html += "video{width:100%;max-height:45vh;background:#000}";
+  html += "button{padding:12px 18px;margin:6px;border:none;border-radius:8px;background:#008CBA;color:#fff;font-size:16px}";
+  html += ".stop{background:#d90429}</style></head><body>";
+  html += "<h2>Rover Control</h2>";
+  html += "<video id=\"cam\" autoplay playsinline muted></video>";
+  html += "<p><button onclick=\"fetch('/forward')\">FWD</button></p>";
+  html += "<p><button onclick=\"fetch('/left')\">LEFT</button><button class=\"stop\" onclick=\"fetch('/stop')\">STOP</button><button onclick=\"fetch('/right')\">RIGHT</button></p>";
+  html += "<p><button onclick=\"fetch('/backward')\">BACK</button></p>";
+  html += "<p><button onclick=\"startCam()\">Start Camera</button></p>";
+  html += "<script>";
+  html += "async function startCam(){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});document.getElementById('cam').srcObject=s;}catch(e){alert(e);}}";
+  html += "</script></body></html>";
+  server.send(200, "text/html", html);
+}
+
+static void handleDashboard() {
+  String html = "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">";
+  html += "<style>body{margin:0;background:#0b0f14;color:#e6edf3;font-family:sans-serif}";
+  html += "header{padding:10px;font-size:18px;border-bottom:1px solid #222}";
+  html += "#cam{width:100%;max-height:35vh;background:#000}";
+  html += ".row{display:flex;gap:8px;justify-content:center;margin:8px}";
+  html += "button{padding:10px 14px;border:1px solid #333;border-radius:8px;background:#151b23;color:#e6edf3}";
+  html += "#telem{font-family:monospace;font-size:12px;padding:8px;white-space:pre}";
+  html += "canvas{display:block;margin:8px auto;background:#0f141b;border:1px solid #222}</style></head><body>";
+  html += "<header>Autonomous Dustbin Rover - Dashboard</header>";
+  html += "<video id=\"cam\" autoplay playsinline muted></video>";
+  html += "<div class=\"row\"><button onclick=\"startCam()\">Camera</button><button onclick=\"send('/forward')\">FWD</button><button onclick=\"send('/stop')\">STOP</button></div>";
+  html += "<div class=\"row\"><button onclick=\"send('/left')\">LEFT</button><button onclick=\"send('/right')\">RIGHT</button><button onclick=\"send('/backward')\">BACK</button></div>";
+  html += "<div id=\"telem\">waiting...</div>";
+  html += "<canvas id=\"map\" width=\"320\" height=\"320\"></canvas>";
+  html += "<script>";
+  html += "function send(p){fetch(p);}";
+  html += "async function startCam(){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});document.getElementById('cam').srcObject=s;}catch(e){alert(e);}}";
+  html += "const ws=new WebSocket('ws://'+location.hostname+':81/');";
+  html += "const ctx=document.getElementById('map').getContext('2d');";
+  html += "const cells=new Set();";
+  html += "ws.onmessage=e=>{const d=JSON.parse(e.data);document.getElementById('telem').textContent=JSON.stringify(d,null,2);";
+  html += "const x=Math.round(d.pose.x/50)+160, y=Math.round(d.pose.y/50)+160;";
+  html += "cells.add(x+','+y);ctx.fillStyle='#2a9d8f';cells.forEach(c=>{const[a,b]=c.split(',');ctx.fillRect(+a,+b,2,2);});";
+  html += "ctx.fillStyle='#e76f51';ctx.fillRect(x-2,y-2,4,4);};";
+  html += "</script></body></html>";
+  server.send(200, "text/html", html);
+}
+
+static void handleMappingStart() { startMapping(); server.send(200, "text/plain", "Mapping started"); }
+static void handleMappingStop() { stopMapping(); server.send(200, "text/plain", "Mapping stopped"); }
+static void handleMap() { server.send(200, "application/json", getMapJson()); }
+
 void initWebServer() {
   preferences.begin("rover", false);
   roverMode = modeFromString(preferences.getString("roverMode", "manual"));
@@ -185,11 +271,42 @@ void initWebServer() {
   server.on("/left", handleLeft);
   server.on("/right", handleRight);
   server.on("/stop", handleStop);
+  server.on("/pose", handlePose);
+  server.on("/control", handleControl);
+  server.on("/dashboard", handleDashboard);
+  server.on("/goto", handleGoto);
+  server.on("/nav-cancel", handleNavCancel);
+  server.on("/nav-status", handleNavStatus);
+  server.on("/mapping-start", handleMappingStart);
+  server.on("/mapping-stop", handleMappingStop);
+  server.on("/map", handleMap);
 
   server.begin();
+  webSocket.begin();
   Serial.println("Web server started");
+  Serial.println("WebSocket started on port 81");
 }
 
 void handleWebClient() {
   server.handleClient();
+  webSocket.loop();
+
+  unsigned long now = millis();
+  if (now - lastWsBroadcast > 500) {
+    lastWsBroadcast = now;
+    float dist = readDistanceCm();
+    int irL = readIrLeft();
+    int irR = readIrRight();
+    Pose p = getPose();
+    String json = "{";
+    json += "\"dist\":" + (dist < 0 ? "\"Out of range\"" : String(dist, 1)) + ",";
+    json += "\"irLeft\":" + String(irL) + ",";
+    json += "\"irRight\":" + String(irR) + ",";
+    json += "\"mode\":\"" + String(modeToString(roverMode)) + "\",";
+    json += "\"avoidance\":" + String(obstacleAvoidanceEnabled ? "true" : "false") + ",";
+    json += "\"pose\":{\"x\":" + String(p.x,2) + ",\"y\":" + String(p.y,2) + ",\"theta\":" + String(p.theta,4) + "},";
+    json += "\"nav\":{\"navigating\":" + String(isNavigating() ? "true" : "false") + ",\"reached\":" + String(isTargetReached() ? "true" : "false") + "}";
+    json += "}";
+    webSocket.broadcastTXT(json);
+  }
 }

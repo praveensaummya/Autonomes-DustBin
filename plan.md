@@ -8,20 +8,23 @@ A grid-mapped autonomous rover that navigates from its charging point to a user-
 - L298N (left side: 2 motors)
 - 2x BTS7960B (right side: 2 motors) -> 4 independently controllable wheels
 - HC-SR04 ultrasonic + 2x IR obstacle sensors (front)
+- 2x Hall effect encoders (left/right wheels) for odometry
 - MPU-6050 (HW-123) IMU
 - Servo lid
 - 16x2 I2C LCD
+- Live camera preview on controller phone during manual mapping
 - Mounted smartphone: camera, GPS/IMU, compute, comms
 
 ## Mapping Phase (Human + AI)
 1. User drives rover manually around the area.
 2. Grid map is built from odometry + phone sensors.
 3. Obstacles (furniture) marked by AI vision + human input.
-4. Landmarks (furniture color, objects) recorded as visual pins for localization.
+4. Landmarks (furniture color, objects, windows, doors) recorded as visual pins for localization.
+5. Full 3D map: floor plan + walls, windows, doors, furniture heights/volumes for navigation and collision avoidance.
 
 ## Localization
 - Phone camera visual landmarks + IMU/GPS dead-reckoning.
-- ESP32 provides wheel odometry + IMU fallback.
+- ESP32-S3 provides wheel odometry + IMU fallback.
 - Current pose (x, y, theta) on grid.
 
 ## Navigation
@@ -31,10 +34,10 @@ A grid-mapped autonomous rover that navigates from its charging point to a user-
 4. Returns to charging point when idle / low battery.
 
 ## Communication
-- Phone app <-> ESP32 over Wi-Fi (existing web API extended).
+- Phone app <-> ESP32-S3 over Wi-Fi (existing web API extended).
 - Phone streams camera + location to backend/AI for mapping and detection.
 
-## Software Modules (ESP32)
+## Software Modules (ESP32-S3)
 - Motors (4-wheel individual control)
 - Sensors (ultrasonic, IR, IMU)
 - Lid servo

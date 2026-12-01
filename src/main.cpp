@@ -6,6 +6,10 @@
 #include "lid.h"
 #include "lcd_display.h"
 #include "imu.h"
+#include "encoders.h"
+#include "odometry.h"
+#include "navigation.h"
+#include "mapping.h"
 #include "web_server.h"
 
 void setup() {
@@ -14,6 +18,10 @@ void setup() {
 
   initLcd();
   initImu();
+  initEncoders();
+  initOdometry();
+  initNavigation();
+  initMapping();
   initMotors();
   initSensors();
   initLid();
@@ -44,6 +52,9 @@ void setup() {
 
 void loop() {
   handleWebClient();
+  updateOdometry();
+  updateNavigation();
+  updateMapping();
 
   unsigned long currentMillis = millis();
   if (currentMillis - lastSensorCheck > Config::SensorIntervalMs) {

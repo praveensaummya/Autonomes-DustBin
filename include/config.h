@@ -34,6 +34,11 @@ constexpr unsigned long SensorIntervalMs = 250;
 constexpr unsigned long EchoTimeoutUs = 25000;
 constexpr float SoundSpeed = 0.0343f;
 constexpr int MpuAddress = 0x68;
+constexpr int EncoderLeftPin = 1;
+constexpr int EncoderRightPin = 2;
+constexpr float WheelDiameterMm = 65.0f;
+constexpr float WheelBaseMm = 150.0f;
+constexpr float TicksPerRev = 20.0f;
 }
 
 enum class RoverMode { Manual, Auto };
