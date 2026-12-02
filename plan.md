@@ -27,6 +27,10 @@ A grid-mapped autonomous rover that navigates from its charging point to a user-
 - ESP32-S3 provides wheel odometry + IMU fallback.
 - Current pose (x, y, theta) on grid.
 
+## Processing Location
+- AI perception, mapping, and path decisions run on the mounted phone.
+- ESP32-S3 executes low-level control and safety.
+
 ## Navigation
 1. User taps target grid cell in phone app.
 2. Path planner (A* on grid) computes route avoiding obstacles.

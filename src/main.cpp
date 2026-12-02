@@ -9,6 +9,7 @@
 #include "encoders.h"
 #include "odometry.h"
 #include "navigation.h"
+#include <ArduinoOTA.h>
 #include "mapping.h"
 #include "web_server.h"
 
@@ -39,6 +40,9 @@ void setup() {
     isHomeConnected = true;
     Serial.print("Connected! IP address: ");
     Serial.println(WiFi.localIP());
+    configTime(0, 0, "pool.ntp.org", "time.nist.gov");
+    ArduinoOTA.setHostname("dustbin-rover");
+    ArduinoOTA.begin();
     updateLcd(WiFi.localIP().toString(), isHomeConnected, roverMode);
   } else {
     isHomeConnected = false;
@@ -52,6 +56,7 @@ void setup() {
 
 void loop() {
   handleWebClient();
+  ArduinoOTA.handle();
   updateOdometry();
   updateNavigation();
   updateMapping();

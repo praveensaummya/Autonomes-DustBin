@@ -13,11 +13,15 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
+#include <ArduinoJson.h>
+#include <sys/time.h>
 #include <WebSocketsServer.h>
 
 static WebServer server(80);
 static WebSocketsServer webSocket(81);
 static unsigned long lastWsBroadcast = 0;
+static String lastPhoneData = "{}";
+static unsigned long lastCmdTime = 0;
 static Preferences preferences;
 
 static void handleSetMode() {
@@ -266,6 +270,46 @@ static void handleWaypoint() {
 }
 static void handleWaypointsClear() { clearWaypoints(); server.send(200, "text/plain", "Cleared"); }
 
+static void handlePhoneData() {
+  String body = server.arg("plain");
+  if (body.length() == 0) body = server.arg(0);
+  lastPhoneData = body;
+  Serial.println("Phone data: " + body);
+  server.send(200, "text/plain", "OK");
+}
+static void handlePhoneStatus() {
+  server.send(200, "application/json", lastPhoneData);
+}
+
+static void handleCmdVel() {
+  if (server.hasArg("l") && server.hasArg("r")) {
+    setLeftSide(server.arg("l").toInt());
+    setRightSide(server.arg("r").toInt());
+    lastCmdTime = millis();
+    server.send(200, "text/plain", "OK");
+  } else {
+    server.send(400, "text/plain", "Missing l/r");
+  }
+}
+
+static void handleSetTime() {
+  if (server.hasArg("epoch")) {
+    time_t t = server.arg("epoch").toInt();
+    struct timeval tv { t, 0 };
+    settimeofday(&tv, nullptr);
+    server.send(200, "text/plain", "Time set");
+  } else {
+    server.send(400, "text/plain", "Missing epoch");
+  }
+}
+static void handleTime() {
+  time_t now = time(nullptr);
+  server.send(200, "text/plain", String((long)now));
+}
+
+static void handleMissionSave() { saveMission(); server.send(200, "text/plain", "Mission saved"); }
+static void handleMissionLoad() { loadMission(); server.send(200, "text/plain", "Mission loaded"); }
+
 void initWebServer() {
   preferences.begin("rover", false);
   roverMode = modeFromString(preferences.getString("roverMode", "manual"));
@@ -292,9 +336,16 @@ void initWebServer() {
   server.on("/return-home", handleReturnHome);
   server.on("/waypoint", handleWaypoint);
   server.on("/waypoints-clear", handleWaypointsClear);
+  server.on("/mission-save", handleMissionSave);
+  server.on("/mission-load", handleMissionLoad);
   server.on("/mapping-start", handleMappingStart);
   server.on("/mapping-stop", handleMappingStop);
   server.on("/map", handleMap);
+  server.on("/phone-data", HTTP_POST, handlePhoneData);
+  server.on("/phone-status", handlePhoneStatus);
+  server.on("/set-time", handleSetTime);
+  server.on("/time", handleTime);
+  server.on("/cmd-vel", handleCmdVel);
 
   server.begin();
   webSocket.begin();

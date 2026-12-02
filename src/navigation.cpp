@@ -4,6 +4,8 @@
 #include "odometry.h"
 #include <math.h>
 #include <vector>
+#include <LittleFS.h>
+#include <ArduinoJson.h>
 
 static bool navigating = false;
 static bool reached = false;
@@ -31,6 +33,28 @@ void addWaypoint(float x, float y) {
 void clearWaypoints() {
   waypoints.clear();
   wpIndex = 0;
+}
+void saveMission() {
+  LittleFS.begin(true);
+  JsonDocument doc;
+  JsonArray arr = doc["wps"].to<JsonArray>();
+  for (auto &w : waypoints) { JsonObject o = arr.add<JsonObject>(); o["x"]=w.x; o["y"]=w.y; }
+  File f = LittleFS.open("/mission.json", "w");
+  if (f) { serializeJson(doc, f); f.close(); }
+}
+void loadMission() {
+  LittleFS.begin(true);
+  File f = LittleFS.open("/mission.json", "r");
+  if (!f) return;
+  JsonDocument doc;
+  if (deserializeJson(doc, f) == DeserializationError::Ok) {
+    clearWaypoints();
+    for (JsonObject o : doc["wps"].as<JsonArray>()) {
+      waypoints.push_back({o["x"].as<float>(), o["y"].as<float>()});
+    }
+    if (!waypoints.empty()) { navigating=true; reached=false; wpIndex=0; targetX=waypoints[0].x; targetY=waypoints[0].y; resetPose(); }
+  }
+  f.close();
 }
 
 void cancelNavigation() {

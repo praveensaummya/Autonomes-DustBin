@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:ota_update/ota_update.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:camera/camera.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 void main() => runApp(const RoverApp());
 
@@ -45,6 +45,14 @@ class _ControlPageState extends State<ControlPage> {
     try { await http.get(Uri.parse('$base$path')); } catch (_) {}
   }
 
+  Future<void> _doOta() async {
+    try {
+      OtaUpdate().execute("https://example.com/app.apk", destinationFilename: "app.apk").listen((_) {});
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('OTA: $e')));
+    }
+  }
+
   Future<void> startCam() async {
     final cams = await availableCameras();
     if (cams.isEmpty) return;
@@ -77,15 +85,16 @@ class _ControlPageState extends State<ControlPage> {
             if (_cam != null && _cam!.value.isInitialized)
               AspectRatio(aspectRatio: _cam!.value.aspectRatio, child: CameraPreview(_cam!)),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              ElevatedButton(onPressed: startCam, child: const Icon(FontAwesomeIcons.video)),
-              ElevatedButton(onPressed: () => cmd('/forward'), child: const Icon(FontAwesomeIcons.arrowUp)),
-              ElevatedButton(onPressed: () => cmd('/stop'), child: const Icon(FontAwesomeIcons.stop)),
-              ElevatedButton(onPressed: () => cmd('/left'), child: const Icon(FontAwesomeIcons.arrowLeft)),
-              ElevatedButton(onPressed: () => cmd('/right'), child: const Icon(FontAwesomeIcons.arrowRight)),
-              ElevatedButton(onPressed: () => cmd('/backward'), child: const Icon(FontAwesomeIcons.arrowDown)),
-              ElevatedButton(onPressed: () => cmd('/mapping-start'), child: const Icon(FontAwesomeIcons.play)),
-              ElevatedButton(onPressed: () => cmd('/mapping-stop'), child: const Icon(FontAwesomeIcons.stop)),
-              ElevatedButton(onPressed: () => cmd('/return-home'), child: const Icon(FontAwesomeIcons.house)),
+              ElevatedButton(onPressed: startCam, child: const Icon(Icons.videocam)),
+              ElevatedButton(onPressed: () => cmd('/forward'), child: const Icon(Icons.arrow_upward)),
+              ElevatedButton(onPressed: () => cmd('/stop'), child: const Icon(Icons.stop)),
+              ElevatedButton(onPressed: () => cmd('/left'), child: const Icon(Icons.arrow_back)),
+              ElevatedButton(onPressed: () => cmd('/right'), child: const Icon(Icons.arrow_forward)),
+              ElevatedButton(onPressed: () => cmd('/backward'), child: const Icon(Icons.arrow_downward)),
+              ElevatedButton(onPressed: () => cmd('/mapping-start'), child: const Icon(Icons.play_arrow)),
+              ElevatedButton(onPressed: () => cmd('/mapping-stop'), child: const Icon(Icons.stop)),
+              ElevatedButton(onPressed: () => cmd('/return-home'), child: const Icon(Icons.home)),
+              ElevatedButton(onPressed: _doOta, child: const Icon(Icons.system_update)),
             ]),
             Padding(
               padding: const EdgeInsets.all(8),

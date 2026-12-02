@@ -11,8 +11,8 @@ dependencies:
     sdk: flutter
   web_socket_channel: ^2.4.0
   http: ^1.2.0
+  ota_update: ^5.0.0
   camera: ^0.10.5
-  font_awesome_flutter: ^10.7.0
   flutter_launcher_icons: ^0.13.1
 
 dev_dependencies:
