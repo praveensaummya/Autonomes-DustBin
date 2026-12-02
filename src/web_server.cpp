@@ -11,6 +11,7 @@
 #include "navigation.h"
 #include "mapping.h"
 #include "obstacles.h"
+#include "planner.h"
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
@@ -331,6 +332,16 @@ static void handleObstaclesSet() {
   if (loadObstaclesJson(body)) server.send(200, "text/plain", "Obstacles set");
   else server.send(400, "text/plain", "Invalid JSON");
 }
+
+static void handlePlan() {
+  if (!server.hasArg("x") || !server.hasArg("y")) { server.send(400,"text/plain","Missing x/y"); return; }
+  server.send(200, "application/json", planPathJson(server.arg("x").toFloat(), server.arg("y").toFloat()));
+}
+static void handleNavigate() {
+  if (!server.hasArg("x") || !server.hasArg("y")) { server.send(400,"text/plain","Missing x/y"); return; }
+  bool ok = planAndNavigate(server.arg("x").toFloat(), server.arg("y").toFloat());
+  server.send(ok?200:404, "text/plain", ok ? "Navigating planned path" : "No path found");
+}
 void initWebServer() {
   preferences.begin("rover", false);
   roverMode = modeFromString(preferences.getString("roverMode", "manual"));
@@ -366,6 +377,8 @@ void initWebServer() {
   server.on("/obstacles", HTTP_POST, handleObstaclesSet);
   server.on("/obstacle", handleObstacleAdd);
   server.on("/obstacles-clear", handleObstaclesClear);
+  server.on("/plan", handlePlan);
+  server.on("/navigate", handleNavigate);
   server.on("/phone-data", HTTP_POST, handlePhoneData);
   server.on("/phone-status", handlePhoneStatus);
   server.on("/set-time", handleSetTime);

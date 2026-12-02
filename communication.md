@@ -54,8 +54,6 @@
 ## Notes
 - Wi-Fi preferred over Bluetooth for bandwidth/latency.
 - All endpoints are unauthenticated (local network only).
-EOF
-echo done
 
 ## Processing Split
 - Mounted phone: camera, GPS, IMU; runs AI (landmarks, obstacles), builds/updates map, decides target waypoints.
