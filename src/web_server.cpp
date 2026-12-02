@@ -10,6 +10,7 @@
 #include "odometry.h"
 #include "navigation.h"
 #include "mapping.h"
+#include "obstacles.h"
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
@@ -22,6 +23,7 @@ static WebSocketsServer webSocket(81);
 static unsigned long lastWsBroadcast = 0;
 static String lastPhoneData = "{}";
 static unsigned long lastCmdTime = 0;
+static bool cmdVelActive = false;
 static Preferences preferences;
 
 static void handleSetMode() {
@@ -123,6 +125,7 @@ static void handleRight() {
 
 static void handleStop() {
   stopAllMotors();
+  cmdVelActive = false;
   server.send(200, "text/plain", "Stopped");
 }
 
@@ -286,6 +289,7 @@ static void handleCmdVel() {
     setLeftSide(server.arg("l").toInt());
     setRightSide(server.arg("r").toInt());
     lastCmdTime = millis();
+    cmdVelActive = true;
     server.send(200, "text/plain", "OK");
   } else {
     server.send(400, "text/plain", "Missing l/r");
@@ -310,6 +314,23 @@ static void handleTime() {
 static void handleMissionSave() { saveMission(); server.send(200, "text/plain", "Mission saved"); }
 static void handleMissionLoad() { loadMission(); server.send(200, "text/plain", "Mission loaded"); }
 
+
+static void handleObstacles() { server.send(200, "application/json", getObstaclesJson()); }
+static void handleObstacleAdd() {
+  if (server.hasArg("x") && server.hasArg("y")) {
+    addObstacle(server.arg("x").toFloat(), server.arg("y").toFloat());
+    server.send(200, "text/plain", "Obstacle added");
+  } else {
+    server.send(400, "text/plain", "Missing x/y");
+  }
+}
+static void handleObstaclesClear() { clearObstacles(); server.send(200, "text/plain", "Obstacles cleared"); }
+static void handleObstaclesSet() {
+  String body = server.arg("plain");
+  if (body.length() == 0) body = server.arg(0);
+  if (loadObstaclesJson(body)) server.send(200, "text/plain", "Obstacles set");
+  else server.send(400, "text/plain", "Invalid JSON");
+}
 void initWebServer() {
   preferences.begin("rover", false);
   roverMode = modeFromString(preferences.getString("roverMode", "manual"));
@@ -341,6 +362,10 @@ void initWebServer() {
   server.on("/mapping-start", handleMappingStart);
   server.on("/mapping-stop", handleMappingStop);
   server.on("/map", handleMap);
+  server.on("/obstacles", HTTP_GET, handleObstacles);
+  server.on("/obstacles", HTTP_POST, handleObstaclesSet);
+  server.on("/obstacle", handleObstacleAdd);
+  server.on("/obstacles-clear", handleObstaclesClear);
   server.on("/phone-data", HTTP_POST, handlePhoneData);
   server.on("/phone-status", handlePhoneStatus);
   server.on("/set-time", handleSetTime);
@@ -358,6 +383,10 @@ void handleWebClient() {
   webSocket.loop();
 
   unsigned long now = millis();
+  if (cmdVelActive && (now - lastCmdTime > 1000) && !isNavigating()) {
+    stopAllMotors();
+    cmdVelActive = false;
+  }
   if (now - lastWsBroadcast > 500) {
     lastWsBroadcast = now;
     float dist = readDistanceCm();

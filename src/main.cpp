@@ -11,6 +11,7 @@
 #include "navigation.h"
 #include <ArduinoOTA.h>
 #include "mapping.h"
+#include "obstacles.h"
 #include "web_server.h"
 
 void setup() {
@@ -23,6 +24,7 @@ void setup() {
   initOdometry();
   initNavigation();
   initMapping();
+  initObstacles();
   initMotors();
   initSensors();
   initLid();

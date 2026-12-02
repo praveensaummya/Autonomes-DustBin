@@ -23,6 +23,7 @@
 - `GET /return-home` : navigate to (0,0)
 - `GET /nav-cancel`, `GET /nav-status`
 - `GET /mapping-start`, `GET /mapping-stop`, `GET /map`
+- `GET /obstacles`, `POST /obstacles` (JSON body), `GET /obstacle?x=&y=`, `GET /obstacles-clear`
 - `POST /phone-data` : receive mounted phone sensor JSON
 - `GET /phone-status` : last phone data
 - `GET /set-mode?mode=manual|auto`

@@ -30,7 +30,8 @@ Risks: indoor GPS weak; visual localization needs robust features; power/battery
 ### In Progress / Next
 - [ ] Flutter APK builds in current environment (Gradle/toolchain issues)
 - [ ] Robust pose fusion (encoders + IMU + phone)
-- [ ] A* path planning and obstacle grid
+- [x] Obstacle grid storage/endpoints (`/obstacles`, `/obstacle`, `/obstacles-clear`)
+- [ ] A* path planning
 - [ ] Mounted-phone AI perception/mapping pipeline
 - [ ] WebRTC/MJPEG camera stream to controller
 - [ ] 3D map (windows/doors/furniture volumes)
@@ -54,7 +55,7 @@ Risks: indoor GPS weak; visual localization needs robust features; power/battery
 
 M1 - Firmware Hardening: **Mostly complete** (odometry, pose, navigation, safety, OTA done; PID tuning pending)
 M2 - Phone App MVP: **In progress** (scaffolds exist; build/release pipeline and polish pending)
-M3 - Mapping Mode: **In progress** (path recording + persistence done; obstacle grid/editor pending)
+M3 - Mapping Mode: **In progress** (path recording + persistence done; obstacle storage done; editor/A* pending)
 M4 - AI Perception: **Planned**
 M5 - 3D Map: **Planned**
 M6 - Autonomous Navigation: **Planned** (basic waypoint follower done; A* + recovery pending)
