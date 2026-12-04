@@ -2,12 +2,20 @@
 #include "config.h"
 #include "motors.h"
 #include "odometry.h"
+#include "sensors.h"
+#include "state.h"
 #include <math.h>
 #include <vector>
 #include <LittleFS.h>
 #include <ArduinoJson.h>
 
 static bool navigating = false;
+static bool blocked = false;
+static bool stuck = false;
+static bool recovering = false;
+static unsigned long recoveryStart = 0;
+static float lastWdist = -1.0f;
+static unsigned long lastProgressMs = 0;
 static bool reached = false;
 struct WP { float x, y; };
 static std::vector<WP> waypoints;
@@ -23,7 +31,8 @@ void setTarget(float x, float y) {
   waypoints.push_back({x, y});
   wpIndex = 0;
   targetX = x; targetY = y;
-  navigating = true; reached = false;
+  navigating = true; reached = false; stuck = false; blocked = false; recovering = false;
+  lastWdist = -1.0f; lastProgressMs = millis();
   resetPose();
 }
 void addWaypoint(float x, float y) {
@@ -57,18 +66,56 @@ void loadMission() {
   f.close();
 }
 
+void navigateToDock() { setTarget(dockX, dockY); }
 void cancelNavigation() {
-  navigating = false; reached = false;
+  navigating = false; reached = false; blocked = false; stuck = false; recovering = false;
+  lastWdist = -1.0f;
   stopAllMotors();
 }
 
 void updateNavigation() {
   if (!navigating || reached) return;
+  float dist = readDistanceCm();
+  int irL = readIrLeft();
+  int irR = readIrRight();
+  if (obstacleAvoidanceEnabled && ((dist > 0 && dist < Config::AutoStopDistanceCm) || irL == 0 || irR == 0)) {
+    blocked = true;
+    if (!recovering) {
+      recovering = true;
+      recoveryStart = millis();
+    }
+    unsigned long elapsed = millis() - recoveryStart;
+    if (elapsed < 500) {
+      setLeftSide(-Config::FixedAutoSpeed);
+      setRightSide(-Config::FixedAutoSpeed);
+    } else if (elapsed < 1000) {
+      setLeftSide(Config::FixedAutoSpeed);
+      setRightSide(-Config::FixedAutoSpeed);
+    } else {
+      recovering = false;
+      blocked = false;
+      lastWdist = -1.0f;
+      lastProgressMs = millis();
+    }
+    return;
+  }
+  blocked = false;
+  recovering = false;
   Pose p = getPose();
   float dx = targetX - p.x;
   float dy = targetY - p.y;
-  float dist = sqrtf(dx*dx + dy*dy);
-  if (dist < GoalRadiusMm) {
+  float wdist = sqrtf(dx*dx + dy*dy);
+  if (lastWdist < 0 || wdist < lastWdist - 5.0f) {
+    lastWdist = wdist;
+    lastProgressMs = millis();
+  } else if (millis() - lastProgressMs > 8000) {
+    stuck = true;
+    navigating = false;
+    stopAllMotors();
+    lastWdist = -1.0f;
+    return;
+  }
+  if (wdist < GoalRadiusMm) {
     wpIndex++;
     if (wpIndex < waypoints.size()) {
       targetX = waypoints[wpIndex].x;
@@ -95,4 +142,9 @@ void updateNavigation() {
 }
 
 bool isNavigating() { return navigating; }
+bool isBlocked() { return blocked; }
+bool isStuck() { return stuck; }
+bool isRecovering() { return recovering; }
+float getTargetX() { return targetX; }
+float getTargetY() { return targetY; }
 bool isTargetReached() { return reached; }

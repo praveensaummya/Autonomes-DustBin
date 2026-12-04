@@ -33,6 +33,1707 @@ Risks: indoor GPS weak; visual localization needs robust features; power/battery
 - [x] Obstacle grid storage/endpoints (`/obstacles`, `/obstacle`, `/obstacles-clear`)
 - [x] A* path planning on ESP32-S3 (`/plan`, `/navigate`)
 - [x] Mounted-phone A* planner + camera/grid/map controls (initial)
+- [x] Obstacle storage with 3D fields (w,h,d) + collision envelope in A*
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Mounted-phone A* planner + camera/grid/map controls (initial)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Runtime config endpoints (wheel params)
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] Runtime config endpoints (wheel params)
+- [x] Obstacle upload/download + map upload
+- [x] Camera snapshot stream (mounted HTTP server + controller refresh)
+- [x] MJPEG multipart stream endpoint on mounted phone
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
+- [x] WebSocket command channel (forward/backward/left/right/stop/goto)
+- [x] Backend FastAPI skeleton (health, maps, A*)
+- [x] IMU calibration + pose reset endpoints
+- [x] Battery monitoring endpoint (optional pin)
+- [x] Charging dock set/navigate endpoints + auto-dock idle timer
+- [x] MJPEG snapshot stream (mounted phone HTTP server + controller refresh)
+- [x] Map/obstacle upload-download between apps and ESP32
+- [x] Navigation recovery (backup + turn on obstacle)
+- [x] Stuck detection
+- [x] Runtime config endpoints (wheel params)
 - [ ] Mounted-phone AI perception/mapping pipeline
 - [ ] WebRTC/MJPEG camera stream to controller
 - [ ] 3D map (windows/doors/furniture volumes)

@@ -61,6 +61,13 @@ void loop() {
   ArduinoOTA.handle();
   updateOdometry();
   updateNavigation();
+  // Auto-dock after 5 min idle (no cmd-vel)
+  static unsigned long lastActivity = millis();
+  if (millis() - getLastCmdTime() < 1000) lastActivity = millis();
+  if (!isNavigating() && millis() - lastActivity > 300000) {
+    navigateToDock();
+    lastActivity = millis();
+  }
   updateMapping();
 
   unsigned long currentMillis = millis();

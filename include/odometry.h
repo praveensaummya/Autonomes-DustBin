@@ -5,3 +5,4 @@ void initOdometry();
 void updateOdometry();
 Pose getPose();
 void resetPose();
+void calibrateImuBias();

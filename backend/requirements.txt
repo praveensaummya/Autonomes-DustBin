@@ -1,0 +1,7 @@
+fastapi
+uvicorn[standard]
+numpy
+networkx
+opencv-python
+sqlalchemy
+pydantic

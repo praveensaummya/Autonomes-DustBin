@@ -15,6 +15,7 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
+#include <LittleFS.h>
 #include <ArduinoJson.h>
 #include <sys/time.h>
 #include <WebSocketsServer.h>
@@ -206,8 +207,16 @@ static void handleGoto() {
 }
 static void handleNavCancel() { cancelNavigation(); server.send(200, "text/plain", "Cancelled"); }
 static void handleNavStatus() {
+  Pose p = getPose();
+  float dx = getTargetX() - p.x;
+  float dy = getTargetY() - p.y;
+  float dist = sqrtf(dx*dx + dy*dy);
   String json = "{\"navigating\":" + String(isNavigating() ? "true" : "false") +
-                ",\"reached\":" + String(isTargetReached() ? "true" : "false") + "}";
+                ",\"reached\":" + String(isTargetReached() ? "true" : "false") +
+                ",\"blocked\":" + String(isBlocked() ? "true" : "false") +
+                ",\"targetX\":" + String(getTargetX(), 1) +
+                ",\"targetY\":" + String(getTargetY(), 1) +
+                ",\"distance\":" + String(dist, 1) + "}";
   server.send(200, "application/json", json);
 }
 
@@ -319,7 +328,10 @@ static void handleMissionLoad() { loadMission(); server.send(200, "text/plain", 
 static void handleObstacles() { server.send(200, "application/json", getObstaclesJson()); }
 static void handleObstacleAdd() {
   if (server.hasArg("x") && server.hasArg("y")) {
-    addObstacle(server.arg("x").toFloat(), server.arg("y").toFloat());
+    float w = server.hasArg("w") ? server.arg("w").toFloat() : 200.0f;
+    float h = server.hasArg("h") ? server.arg("h").toFloat() : 200.0f;
+    float d = server.hasArg("d") ? server.arg("d").toFloat() : 200.0f;
+    addObstacle(server.arg("x").toFloat(), server.arg("y").toFloat(), w, h, d);
     server.send(200, "text/plain", "Obstacle added");
   } else {
     server.send(400, "text/plain", "Missing x/y");
@@ -342,6 +354,75 @@ static void handleNavigate() {
   bool ok = planAndNavigate(server.arg("x").toFloat(), server.arg("y").toFloat());
   server.send(ok?200:404, "text/plain", ok ? "Navigating planned path" : "No path found");
 }
+static void handleNavBlocked() {
+  server.send(200, "application/json", String("{\"blocked\":") + (isBlocked() ? "true" : "false") + "}");
+}
+
+
+static void handleMapUpload() {
+  String body = server.arg("plain");
+  if (body.length() == 0) body = server.arg(0);
+  // validate JSON
+  JsonDocument doc;
+  if (deserializeJson(doc, body) != DeserializationError::Ok) {
+    server.send(400, "text/plain", "Invalid JSON");
+    return;
+  }
+  File f = LittleFS.open("/map.json", "w");
+  if (f) { f.print(body); f.close(); }
+  server.send(200, "text/plain", "Map uploaded");
+}
+
+static void handleSetDock() {
+  if (server.hasArg("x") && server.hasArg("y")) {
+    dockX = server.arg("x").toFloat();
+    dockY = server.arg("y").toFloat();
+    preferences.putFloat("dockX", dockX);
+    preferences.putFloat("dockY", dockY);
+    server.send(200, "text/plain", "Dock set");
+  } else {
+    server.send(400, "text/plain", "Missing x/y");
+  }
+}
+static void handleDock() {
+  float x = preferences.getFloat("dockX", 0);
+  float y = preferences.getFloat("dockY", 0);
+  setTarget(x, y);
+  server.send(200, "text/plain", "Navigating to dock");
+}
+static void handleCalibrateImu() { calibrateImuBias(); server.send(200, "text/plain", "IMU calibrated"); }
+static void handleResetPose() { resetPose(); server.send(200, "text/plain", "Pose reset"); }
+
+static void handleBattery() {
+  if (Config::BatteryPin < 0) { server.send(200, "application/json", "{\"enabled\":false}"); return; }
+  int raw = analogRead(Config::BatteryPin);
+  float volts = raw * (3.3f / 4095.0f) * 2.0f; // adjust divider
+  String json = "{\"enabled\":true,\"raw\":" + String(raw) + ",\"volts\":" + String(volts, 2) + "}";
+  server.send(200, "application/json", json);
+}
+
+static void handleDockStatus() {
+  float x = preferences.getFloat("dockX", 0);
+  float y = preferences.getFloat("dockY", 0);
+  String json = "{\"dockX\":" + String(x,1) + ",\"dockY\":" + String(y,1) + ",\"navigating\":" + String(isNavigating()?"true":"false") + "}";
+  server.send(200, "application/json", json);
+}
+
+static void handleConfig() {
+  if (server.hasArg("wheelDiameter")) preferences.putFloat("wheelDiameter", server.arg("wheelDiameter").toFloat());
+  if (server.hasArg("wheelBase")) preferences.putFloat("wheelBase", server.arg("wheelBase").toFloat());
+  if (server.hasArg("ticksPerRev")) preferences.putFloat("ticksPerRev", server.arg("ticksPerRev").toFloat());
+  server.send(200, "text/plain", "Config updated");
+}
+static void handleConfigGet() {
+  String json = "{";
+  json += "\"wheelDiameter\":" + String(preferences.getFloat("wheelDiameter", 65.0), 2) + ",";
+  json += "\"wheelBase\":" + String(preferences.getFloat("wheelBase", 150.0), 2) + ",";
+  json += "\"ticksPerRev\":" + String(preferences.getFloat("ticksPerRev", 20.0), 2);
+  json += "}";
+  server.send(200, "application/json", json);
+}
+
 void initWebServer() {
   preferences.begin("rover", false);
   roverMode = modeFromString(preferences.getString("roverMode", "manual"));
@@ -360,12 +441,18 @@ void initWebServer() {
   server.on("/right", handleRight);
   server.on("/stop", handleStop);
   server.on("/pose", handlePose);
+  server.on("/calibrate-imu", handleCalibrateImu);
+  server.on("/reset-pose", handleResetPose);
   server.on("/control", handleControl);
   server.on("/dashboard", handleDashboard);
   server.on("/goto", handleGoto);
   server.on("/nav-cancel", handleNavCancel);
   server.on("/nav-status", handleNavStatus);
+  server.on("/nav-blocked", handleNavBlocked);
   server.on("/return-home", handleReturnHome);
+  server.on("/set-dock", handleSetDock);
+  server.on("/dock", handleDock);
+  server.on("/dock-status", handleDockStatus);
   server.on("/waypoint", handleWaypoint);
   server.on("/waypoints-clear", handleWaypointsClear);
   server.on("/mission-save", handleMissionSave);
@@ -373,6 +460,7 @@ void initWebServer() {
   server.on("/mapping-start", handleMappingStart);
   server.on("/mapping-stop", handleMappingStop);
   server.on("/map", handleMap);
+  server.on("/map-upload", HTTP_POST, handleMapUpload);
   server.on("/obstacles", HTTP_GET, handleObstacles);
   server.on("/obstacles", HTTP_POST, handleObstaclesSet);
   server.on("/obstacle", handleObstacleAdd);
@@ -383,13 +471,36 @@ void initWebServer() {
   server.on("/phone-status", handlePhoneStatus);
   server.on("/set-time", handleSetTime);
   server.on("/time", handleTime);
+  server.on("/config", HTTP_GET, handleConfigGet);
+  server.on("/config", HTTP_POST, handleConfig);
+  server.on("/battery", handleBattery);
   server.on("/cmd-vel", handleCmdVel);
 
+  dockX = preferences.getFloat("dockX", 0);
+  dockY = preferences.getFloat("dockY", 0);
   server.begin();
   webSocket.begin();
+  webSocket.onEvent([](uint8_t num, WStype_t type, uint8_t * payload, size_t length) {
+    if (type == WStype_TEXT) {
+      String msg = String((char*)payload).substring(0, length);
+      // simple commands
+      if (msg == "forward") { setLeftSide(Config::FixedAutoSpeed); setRightSide(Config::FixedAutoSpeed); }
+      else if (msg == "backward") { setLeftSide(-Config::FixedAutoSpeed); setRightSide(-Config::FixedAutoSpeed); }
+      else if (msg == "left") { setLeftSide(-Config::FixedAutoSpeed); setRightSide(Config::FixedAutoSpeed); }
+      else if (msg == "right") { setLeftSide(Config::FixedAutoSpeed); setRightSide(-Config::FixedAutoSpeed); }
+      else if (msg == "stop") { stopAllMotors(); }
+      else if (msg.startsWith("goto:")) {
+        // format goto:x,y
+        int comma = msg.indexOf(',', 5);
+        if (comma > 0) setTarget(msg.substring(5, comma).toFloat(), msg.substring(comma+1).toFloat());
+      }
+    }
+  });
   Serial.println("Web server started");
   Serial.println("WebSocket started on port 81");
 }
+
+unsigned long getLastCmdTime() { return lastCmdTime; }
 
 void handleWebClient() {
   server.handleClient();
@@ -413,7 +524,16 @@ void handleWebClient() {
     json += "\"mode\":\"" + String(modeToString(roverMode)) + "\",";
     json += "\"avoidance\":" + String(obstacleAvoidanceEnabled ? "true" : "false") + ",";
     json += "\"pose\":{\"x\":" + String(p.x,2) + ",\"y\":" + String(p.y,2) + ",\"theta\":" + String(p.theta,4) + "},";
-    json += "\"nav\":{\"navigating\":" + String(isNavigating() ? "true" : "false") + ",\"reached\":" + String(isTargetReached() ? "true" : "false") + "}";
+    Pose _p = getPose();
+    float _dx = getTargetX() - _p.x;
+    float _dy = getTargetY() - _p.y;
+    float _dist = sqrtf(_dx*_dx + _dy*_dy);
+    json += "\"nav\":{\"navigating\":" + String(isNavigating() ? "true" : "false") +
+            ",\"reached\":" + String(isTargetReached() ? "true" : "false") +
+            ",\"blocked\":" + String(isBlocked() ? "true" : "false") +
+            ",\"targetX\":" + String(getTargetX(), 1) +
+            ",\"targetY\":" + String(getTargetY(), 1) +
+            ",\"distance\":" + String(_dist, 1) + "}";
     json += "}";
     webSocket.broadcastTXT(json);
   }

@@ -10,10 +10,11 @@
 #include <utility>
 
 struct Node { int x,y; float g,f; int px,py; bool closed=false,open=false; };
+struct Obs { float x,y,r; };
 
-static bool occupied(int gx,int gy,int ox,int oy,float cell,const std::vector<std::pair<float,float>>& obs,float radius){
-  float wx = ox + gx*cell, wy = oy + gy*cell;
-  for (auto &o: obs){ float dx=wx-o.first, dy=wy-o.second; if (dx*dx+dy*dy <= radius*radius) return true; }
+static bool occupied(int gx,int gy,int ox,int oy,float cell,const std::vector<Obs>& obs,float roverRadius){
+  float wx = ox + gx*cell + cell/2, wy = oy + gy*cell + cell/2;
+  for (auto &o: obs){ float dx=wx-o.x, dy=wy-o.y; float rr = o.r + roverRadius; if (dx*dx+dy*dy <= rr*rr) return true; }
   return false;
 }
 
@@ -28,9 +29,9 @@ String planPathJson(float goalX, float goalY) {
   sx=std::max(0,std::min(N-1,sx)); sy=std::max(0,std::min(N-1,sy));
   gx=std::max(0,std::min(N-1,gx)); gy=std::max(0,std::min(N-1,gy));
 
-  std::vector<std::pair<float,float>> obs;
+std::vector<Obs> obs;
   JsonDocument od; deserializeJson(od, getObstaclesJson());
-  for (JsonVariant v: od["obs"].as<JsonArray>()) obs.push_back({v["x"].as<float>(), v["y"].as<float>()});
+  for (JsonVariant v: od["obs"].as<JsonArray>()) obs.push_back({v["x"].as<float>(), v["y"].as<float>(), v["r"].as<float>()});
 
   std::vector<Node> nodes(N*N);
   for(int y=0;y<N;y++) for(int x=0;x<N;x++){ auto &n=nodes[y*N+x]; n.x=x;n.y=y;n.g=1e9;n.f=1e9;n.px=-1;n.py=-1;n.closed=false;n.open=false; }

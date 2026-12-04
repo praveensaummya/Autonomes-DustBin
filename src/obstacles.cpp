@@ -13,9 +13,11 @@ void initObstacles() {
   if (!doc["obs"].is<JsonArray>()) doc["obs"].to<JsonArray>();
 }
 
-void addObstacle(float x, float y) {
+void addObstacle(float x, float y, float w, float h, float d) {
   JsonObject o = doc["obs"].add<JsonObject>();
   o["x"] = x; o["y"] = y;
+  o["w"] = w; o["h"] = h; o["d"] = d;
+  o["r"] = sqrtf(w*w + d*d) / 2.0f;
   File f = LittleFS.open("/obstacles.json", "w");
   if (f) { serializeJson(doc, f); f.close(); }
 }
@@ -42,6 +44,10 @@ bool loadObstaclesJson(const String& body) {
     JsonObject o = dst.add<JsonObject>();
     o["x"] = v["x"].as<float>();
     o["y"] = v["y"].as<float>();
+    o["w"] = v["w"].as<float>();
+    o["h"] = v["h"].as<float>();
+    o["d"] = v["d"].as<float>();
+    o["r"] = v["r"].as<float>();
   }
   File f = LittleFS.open("/obstacles.json", "w");
   if (f) { serializeJson(doc, f); f.close(); }

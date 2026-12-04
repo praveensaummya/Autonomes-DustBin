@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:sensors_plus/sensors_plus.dart';
@@ -6,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:ota_update/ota_update.dart';
 import 'package:camera/camera.dart';
+import 'package:tflite_flutter/tflite_flutter.dart';
 import 'planner.dart';
 
 void main() => runApp(const MountedApp());
@@ -34,6 +37,12 @@ class _MountedPageState extends State<MountedPage> {
   StreamSubscription? _accelSub;
   StreamSubscription? _gyroSub;
   CameraController? _cam;
+  String _aiStatus = 'AI idle';
+  HttpServer? _server;
+  Uint8List? _latestFrame;
+  final List<HttpResponse> _mjpegClients = [];
+  Timer? _captureTimer;
+  String _serverUrl = 'not started';
   final List<Point2> obstacles = [];
   List<Point2> path = [];
   Point2? goal;
@@ -73,6 +82,8 @@ class _MountedPageState extends State<MountedPage> {
     if (cams.isEmpty) return;
     _cam = CameraController(cams.first, ResolutionPreset.medium, enableAudio: false);
     await _cam!.initialize();
+    await _startServer();
+    _startCapture();
     setState(() {});
   }
 
@@ -92,9 +103,91 @@ class _MountedPageState extends State<MountedPage> {
     try { OtaUpdate().execute('https://example.com/mounted.apk', destinationFilename: 'mounted.apk').listen((_) {}); } catch (e) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('OTA: $e'))); }
   }
 
+  Future<void> _startServer() async {
+    try {
+      _server = await HttpServer.bind(InternetAddress.anyIPv4, 8080);
+      _server!.listen((req) async {
+        if (req.uri.path == '/snapshot') {
+          final bytes = _latestFrame;
+          if (bytes == null) { req.response.statusCode = 404; await req.response.close(); return; }
+          req.response.headers.contentType = ContentType('image', 'jpeg');
+          req.response.add(bytes);
+          await req.response.close();
+        } else if (req.uri.path == '/stream') {
+          req.response.headers.contentType = ContentType('multipart', 'x-mixed-replace', parameters: {'boundary': 'frame'});
+          _mjpegClients.add(req.response);
+          req.response.done.then((_) => _mjpegClients.remove(req.response));
+        } else {
+          req.response.headers.contentType = ContentType.html;
+          req.response.write('<html><body><h3>Rover Mounted Camera</h3><img src="/snapshot" width="100%"></body></html>');
+          await req.response.close();
+        }
+      });
+      final ip = await _localIp();
+      setState(() => _serverUrl = 'http://$ip:8080/snapshot');
+    } catch (e) {
+      setState(() => _serverUrl = 'server error: $e');
+    }
+  }
+
+  Future<String> _localIp() async {
+    try {
+      final ifaces = await NetworkInterface.list(type: InternetAddressType.IPv4);
+      for (final i in ifaces) {
+        for (final a in i.addresses) {
+          if (!a.isLoopback) return a.address;
+        }
+      }
+    } catch (_) {}
+    return '127.0.0.1';
+  }
+
+  void _startCapture() {
+    _captureTimer?.cancel();
+    _captureTimer = Timer.periodic(const Duration(seconds: 1), (_) async {
+      if (_cam == null || !_cam!.value.isInitialized) return;
+      try {
+        final file = await _cam!.takePicture();
+        final bytes = await file.readAsBytes();
+        setState(() => _latestFrame = bytes);
+        for (final c in List<HttpResponse>.from(_mjpegClients)) {
+          try {
+            c.write('--frame\r\nContent-Type: image/jpeg\r\nContent-Length: ${bytes.length}\r\n\r\n');
+            c.add(bytes);
+            c.write('\r\n');
+            await c.flush();
+          } catch (_) { _mjpegClients.remove(c); }
+        }
+      } catch (_) {}
+    });
+  }
+
+  Future<void> _uploadObstacles() async {
+    try {
+      await http.post(Uri.parse('$base/obstacles'), headers: {'Content-Type':'application/json'}, body: jsonEncode({'obs': obstacles.map((o) => {'x': o.x, 'y': o.y}).toList()}));
+    } catch (_) {}
+  }
+
+  Future<void> _uploadMap() async {
+    try {
+      final r = await http.get(Uri.parse('$base/map'));
+      await http.post(Uri.parse('$base/map-upload'), headers: {'Content-Type':'application/json'}, body: r.body);
+    } catch (_) {}
+  }
+
+  Future<void> _loadAi() async {
+    try {
+      final interpreter = await Interpreter.fromAsset('model.tflite');
+      interpreter.close();
+      setState(() => _aiStatus = 'AI model loaded');
+    } catch (e) {
+      setState(() => _aiStatus = 'AI unavailable: $e');
+    }
+  }
+
   @override
   void dispose() {
-    _accelSub?.cancel(); _gyroSub?.cancel(); _timer?.cancel(); _cam?.dispose();
+    _accelSub?.cancel(); _gyroSub?.cancel(); _timer?.cancel(); _captureTimer?.cancel(); _server?.close(force: true); _cam?.dispose();
     super.dispose();
   }
 
@@ -109,14 +202,19 @@ class _MountedPageState extends State<MountedPage> {
             AspectRatio(aspectRatio: _cam!.value.aspectRatio, child: CameraPreview(_cam!)),
           Wrap(spacing: 8, runSpacing: 8, children: [
             ElevatedButton(onPressed: startCam, child: const Text('Camera')),
+            ElevatedButton(onPressed: _loadAi, child: const Text('Load AI')),
             ElevatedButton(onPressed: startSensors, child: const Text('Start IMU')),
             ElevatedButton(onPressed: startGps, child: const Text('Get GPS')),
             ElevatedButton(onPressed: plan, child: const Text('Plan A*')),
             ElevatedButton(onPressed: sendPath, child: const Text('Send Path')),
             ElevatedButton(onPressed: () => setState(() { obstacles.clear(); path.clear(); goal = null; }), child: const Text('Clear')),
+            ElevatedButton(onPressed: _uploadMap, child: const Text('Upload Map')),
             ElevatedButton(onPressed: _doOta, child: const Text('OTA')),
+            ElevatedButton(onPressed: _uploadObstacles, child: const Text('Upload Obs')),
           ]),
           Text(_status),
+          Text(_serverUrl, style: const TextStyle(fontSize: 12)),
+          Text(_aiStatus, style: const TextStyle(fontSize: 12)),
           GestureDetector(
             onTapDown: (d) {
               final box = context.findRenderObject() as RenderBox;
@@ -128,6 +226,18 @@ class _MountedPageState extends State<MountedPage> {
               final box = context.findRenderObject() as RenderBox;
               final local = box.globalToLocal(d.globalPosition);
               setState(() { obstacles.add(Point2(local.dx * 5, local.dy * 5)); });
+            },
+            onLongPressStart: (d) {
+              if (obstacles.isEmpty) return;
+              final box = context.findRenderObject() as RenderBox;
+              final local = box.globalToLocal(d.globalPosition);
+              Point2? nearest; double best=1e9;
+              for (final o in obstacles) {
+                final dx = (o.x/5) - local.dx; final dy = (o.y/5) - local.dy;
+                final dd = dx*dx + dy*dy;
+                if (dd < best) { best=dd; nearest=o; }
+              }
+              if (nearest != null) setState(() => obstacles.remove(nearest));
             },
             child: CustomPaint(size: const Size(320,320), painter: _MapPainter(pose, obstacles, path, goal)),
           ),
