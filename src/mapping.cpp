@@ -53,3 +53,13 @@ String getMapJson() {
   serializeJson(doc, out);
   return out;
 }
+
+bool loadMapJson(const String& body) {
+  JsonDocument incoming;
+  if (deserializeJson(incoming, body) != DeserializationError::Ok) return false;
+  doc.clear();
+  doc.set(incoming);
+  if (!doc["path"].is<JsonArray>()) doc["path"].to<JsonArray>();
+  pts = doc["path"].as<JsonArray>();
+  return true;
+}

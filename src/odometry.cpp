@@ -23,6 +23,12 @@ static float gyroBiasZ = 0.0f;
 static unsigned long lastImuMs = 0;
 static bool imuCalibrated = false;
 
+static float wrapAngle(float angle) {
+  while (angle > PI) angle -= 2.0f * PI;
+  while (angle < -PI) angle += 2.0f * PI;
+  return angle;
+}
+
 void calibrateImuBias() {
   float sum = 0; int n = 0;
   for (int i = 0; i < 200; i++) {
@@ -51,7 +57,7 @@ void updateOdometry() {
   float distR = (dr / Config::TicksPerRev) * circ;
   float dist = (distL + distR) / 2.0f;
   float dthetaEnc = (distR - distL) / Config::WheelBaseMm;
-  encoderTheta += dthetaEnc;
+  encoderTheta = wrapAngle(encoderTheta + dthetaEnc);
 
   unsigned long now = millis();
   float dt = (now - lastImuMs) / 1000.0f;
@@ -59,18 +65,20 @@ void updateOdometry() {
   lastImuMs = now;
 
   ImuData imu = readImu();
+  float previousTheta = pose.theta;
   if (imu.ok) {
     float gyroRate = (imu.gz - gyroBiasZ) * (PI / 180.0f); // deg/s -> rad/s
-    fusedTheta += gyroRate * dt;
-    const float alpha = 0.85f;
-    fusedTheta = alpha * fusedTheta + (1.0f - alpha) * encoderTheta;
+    float gyroTheta = wrapAngle(fusedTheta + gyroRate * dt);
+    float headingError = wrapAngle(encoderTheta - gyroTheta);
+    fusedTheta = wrapAngle(gyroTheta + (1.0f - Config::PoseGyroWeight) * headingError);
   } else {
     fusedTheta = encoderTheta;
   }
 
   pose.theta = fusedTheta;
-  pose.x += dist * cosf(pose.theta);
-  pose.y += dist * sinf(pose.theta);
+  float midTheta = wrapAngle(previousTheta + wrapAngle(pose.theta - previousTheta) * 0.5f);
+  pose.x += dist * cosf(midTheta);
+  pose.y += dist * sinf(midTheta);
 }
 
 Pose getPose() { return pose; }

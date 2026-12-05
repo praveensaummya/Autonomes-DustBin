@@ -370,6 +370,7 @@ static void handleMapUpload() {
   }
   File f = LittleFS.open("/map.json", "w");
   if (f) { f.print(body); f.close(); }
+  loadMapJson(body);
   server.send(200, "text/plain", "Map uploaded");
 }
 

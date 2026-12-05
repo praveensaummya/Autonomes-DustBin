@@ -81,11 +81,8 @@ void loop() {
     bool obstacleClose = obstacleAvoidanceEnabled && ((dist > 0 && dist < Config::AutoStopDistanceCm) || irL == 0 || irR == 0);
 
     if (roverMode == RoverMode::Auto) {
-      if (obstacleClose) {
+      if (obstacleClose && !isNavigating()) {
         stopAllMotors();
-      } else {
-        setLeftSide(Config::FixedAutoSpeed);
-        setRightSide(Config::FixedAutoSpeed);
       }
     } else if (obstacleNear && (getLastLeftSpeed() > 0 || getLastRightSpeed() > 0)) {
       stopAllMotors();

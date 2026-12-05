@@ -28,8 +28,14 @@ Risks: indoor GPS weak; visual localization needs robust features; power/battery
 - [x] Architecture docs: `plan.md`, `communication.md`
 
 ### In Progress / Next
-- [ ] Flutter APK builds in current environment (Gradle/toolchain issues)
-- [ ] Robust pose fusion (encoders + IMU + phone)
+- [x] Flutter APK builds in current environment (AGP aligned; incompatible OTA/TFLite/sensor placeholders removed)
+- [x] Mounted-phone GPS and accelerometer/gyroscope/magnetometer streams with permission handling
+- [x] Compatible TFLite runtime with model loading, tensor metadata, image preprocessing, labels, and frame inference
+- [x] Controller and mounted-app map editors with obstacles, waypoints, and typed 3D landmarks
+- [x] Versioned map schema v3 (room/home/path/obstacles/landmarks) persisted by ESP32-S3 and FastAPI
+- [x] Simulated navigation tuning and encoder/MPU-6050 heading-fusion comparison
+- [ ] Hardware calibration of PWM speed, wheelbase, encoder scale, and fusion weights
+- [ ] Phone GPS/IMU fusion with rover pose and watchdog for stale commands
 - [x] Obstacle grid storage/endpoints (`/obstacles`, `/obstacle`, `/obstacles-clear`)
 - [x] A* path planning on ESP32-S3 (`/plan`, `/navigate`)
 - [x] Mounted-phone A* planner + camera/grid/map controls (initial)
@@ -1757,17 +1763,16 @@ Risks: indoor GPS weak; visual localization needs robust features; power/battery
 
 M1 - Firmware Hardening: **Mostly complete** (odometry, pose, navigation, safety, OTA done; PID tuning pending)
 M2 - Phone App MVP: **In progress** (scaffolds exist; build/release pipeline and polish pending)
-M3 - Mapping Mode: **In progress** (path recording + persistence done; obstacle storage + A* done; editor pending)
-M4 - AI Perception: **Planned**
-M5 - 3D Map: **Planned**
-M6 - Autonomous Navigation: **Planned** (basic waypoint follower done; A* + recovery pending)
+M3 - Mapping Mode: **Mostly complete** (path recording + persistence, obstacle editor, map upload/download done)
+M4 - AI Perception: **In progress** (TFLite runtime and generic inference integration done; model-specific perception pending)
+M5 - 3D Map: **In progress** (landmark schema/editor done; full occupancy voxels pending)
+M6 - Autonomous Navigation: **In progress** (A*, recovery, and simulation tuning done; hardware calibration pending)
 M7 - Charging Dock: **Planned**
 M8 - Testing & Polish: **Planned**
 
 ## Immediate Next Steps
 
-1. Fix Flutter APK build environment (Gradle/AGP/SDK alignment) and produce debug APKs for both apps.
-2. Add obstacle grid editing and A* path planning (mounted phone or backend).
-3. Implement WebRTC/MJPEG camera stream from mounted phone to controller.
-4. Add pose fusion (encoder+IMU+phone) and watchdog for stale commands.
-5. Define map format for 3D landmarks (windows/doors/furniture).
+1. [Done] Fix Flutter APK build environment (Gradle/AGP/SDK alignment) and produce debug APKs for both apps.
+2. Calibrate simulated navigation parameters on hardware and record wheel/PWM measurements.
+3. Fuse phone orientation/GPS with rover odometry after coordinate-frame calibration.
+4. Add a stale-command watchdog and test sensor-triggered stopping on hardware.

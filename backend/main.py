@@ -12,9 +12,25 @@ class Obstacle(BaseModel):
     h: float = 200
     d: float = 200
 
+class Landmark(BaseModel):
+    id: str
+    type: str
+    x: float
+    y: float
+    z: float = 0
+    w: float = 500
+    h: float = 800
+    d: float = 500
+    confidence: float = 1.0
+
 class MapData(BaseModel):
+    version: int = 3
+    units: str = "mm"
+    room: dict = {"width": 5000, "height": 5000}
+    home: Optional[dict] = None
     path: List[dict] = []
     obstacles: List[Obstacle] = []
+    landmarks: List[Landmark] = []
 
 maps = {}
 
@@ -29,7 +45,15 @@ def save_map(name: str, data: MapData):
 
 @app.get("/maps/{name}")
 def get_map(name: str):
-    return maps.get(name, {"path": [], "obstacles": []})
+    return maps.get(name, {
+        "version": 3,
+        "units": "mm",
+        "room": {"width": 5000, "height": 5000},
+        "home": None,
+        "path": [],
+        "obstacles": [],
+        "landmarks": [],
+    })
 
 @app.post("/plan")
 def plan(start: dict, goal: dict, obstacles: List[Obstacle] = []):

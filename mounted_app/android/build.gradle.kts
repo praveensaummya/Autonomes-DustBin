@@ -16,6 +16,15 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    afterEvaluate {
+        val android = extensions.findByName("android")
+            as? com.android.build.gradle.BaseExtension
+        android?.compileOptions?.sourceCompatibility = JavaVersion.VERSION_17
+        android?.compileOptions?.targetCompatibility = JavaVersion.VERSION_17
+        tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>().configureEach {
+            compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
     project.evaluationDependsOn(":app")
 }
 

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-import 'package:ota_update/ota_update.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:camera/camera.dart';
 
@@ -25,6 +24,42 @@ class ControlPage extends StatefulWidget {
   State<ControlPage> createState() => _ControlPageState();
 }
 
+class _Landmark {
+  final String id;
+  final String type;
+  final double x;
+  final double y;
+  final double z;
+  final double w;
+  final double h;
+  final double d;
+  final double confidence;
+
+  const _Landmark({
+    required this.id,
+    required this.type,
+    required this.x,
+    required this.y,
+    this.z = 0,
+    this.w = 500,
+    this.h = 800,
+    this.d = 500,
+    this.confidence = 1,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'type': type,
+        'x': x,
+        'y': y,
+        'z': z,
+        'w': w,
+        'h': h,
+        'd': d,
+        'confidence': confidence,
+      };
+}
+
 class _ControlPageState extends State<ControlPage> {
   final TextEditingController _ipCtrl = TextEditingController(text: '192.168.4.1');
   WebSocketChannel? _ws;
@@ -32,7 +67,9 @@ class _ControlPageState extends State<ControlPage> {
   double roomW = 5.0, roomH = 5.0;
   Offset? home;
   List<Offset> obstacles = [];
+  List<_Landmark> landmarks = [];
   String editMode = 'obstacle';
+  String landmarkType = 'furniture';
   List<Offset> plannedPath = [];
   double poseX = 0, poseY = 0, poseTheta = 0;
   String _battery = '';
@@ -69,14 +106,6 @@ class _ControlPageState extends State<ControlPage> {
     try { await http.get(Uri.parse('$base$path')); } catch (_) {}
   }
 
-  Future<void> _doOta() async {
-    try {
-      OtaUpdate().execute("https://example.com/app.apk", destinationFilename: "app.apk").listen((_) {});
-    } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('OTA: $e')));
-    }
-  }
-
   Future<void> _fetchObstacles() async {
     try {
       final r = await http.get(Uri.parse('$base/obstacles'));
@@ -86,6 +115,81 @@ class _ControlPageState extends State<ControlPage> {
         obstacles = arr.map((e) => Offset((e['x'] as num).toDouble(), (e['y'] as num).toDouble())).toList();
       });
     } catch (_) {}
+  }
+
+  Future<void> _fetchMap() async {
+    try {
+      final r = await http.get(Uri.parse('$base/map'));
+      final j = jsonDecode(r.body);
+      final size = Size(300, 300 * (roomH / roomW).clamp(0.5, 2.0));
+      setState(() {
+        final room = j['room'];
+        if (room is Map) {
+          roomW = (room['width'] as num? ?? roomW * 1000).toDouble() / 1000;
+          roomH = (room['height'] as num? ?? roomH * 1000).toDouble() / 1000;
+        }
+        final homePoint = j['home'];
+        if (homePoint is Map) {
+          final x = (homePoint['x'] as num).toDouble();
+          final y = (homePoint['y'] as num).toDouble();
+          home = Offset((x / (roomW * 1000)) * size.width,
+              (1 - y / (roomH * 1000)) * size.height);
+        }
+        final list = j['landmarks'] as List? ?? [];
+        landmarks = list.map((e) => _Landmark(
+              id: (e['id'] ?? '').toString(),
+              type: (e['type'] ?? 'landmark').toString(),
+              x: (e['x'] as num? ?? 0).toDouble(),
+              y: (e['y'] as num? ?? 0).toDouble(),
+              z: (e['z'] as num? ?? 0).toDouble(),
+              w: (e['w'] as num? ?? 500).toDouble(),
+              h: (e['h'] as num? ?? 800).toDouble(),
+              d: (e['d'] as num? ?? 500).toDouble(),
+              confidence: (e['confidence'] as num? ?? 1).toDouble(),
+            )).toList();
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _uploadMap() async {
+    final obstaclesJson = obstacles.map((o) => {
+          'x': o.dx,
+          'y': o.dy,
+          'w': 200,
+          'h': 200,
+          'd': 200,
+        }).toList();
+    final map = {
+      'version': 3,
+      'units': 'mm',
+      'room': {'width': roomW * 1000, 'height': roomH * 1000},
+      'home': home == null
+          ? null
+          : {
+              'x': (home!.dx / 300) * roomW * 1000,
+              'y': (1 - home!.dy / (300 * (roomH / roomW).clamp(0.5, 2.0))) *
+                  roomH *
+                  1000,
+            },
+      'path': plannedPath.map((p) => {'x': p.dx, 'y': p.dy}).toList(),
+      'obstacles': obstaclesJson,
+      'landmarks': landmarks.map((landmark) => landmark.toJson()).toList(),
+    };
+    try {
+      await http.post(
+        Uri.parse('$base/map-upload'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(map),
+      );
+      await http.post(
+        Uri.parse('$base/obstacles'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'obs': obstaclesJson}),
+      );
+      setState(() => _telem = 'Map v3 uploaded');
+    } catch (_) {
+      setState(() => _telem = 'Map upload failed');
+    }
   }
 
   Future<void> _addObstacle(Offset pos, Size size) async {
@@ -207,6 +311,20 @@ class _ControlPageState extends State<ControlPage> {
               ElevatedButton(onPressed: _clearObstacles, child: const Icon(Icons.delete)),
               ElevatedButton(onPressed: () => setState(() => editMode = 'obstacle'), child: const Text('Obs')),
               ElevatedButton(onPressed: () => setState(() => editMode = 'waypoint'), child: const Text('WP')),
+              ElevatedButton(onPressed: () => setState(() => editMode = 'landmark'), child: const Text('Landmark')),
+              DropdownButton<String>(
+                value: landmarkType,
+                items: const [
+                  DropdownMenuItem(value: 'door', child: Text('Door')),
+                  DropdownMenuItem(value: 'window', child: Text('Window')),
+                  DropdownMenuItem(value: 'wall', child: Text('Wall')),
+                  DropdownMenuItem(value: 'furniture', child: Text('Furniture')),
+                  DropdownMenuItem(value: 'charging_dock', child: Text('Dock')),
+                ],
+                onChanged: (value) => setState(() => landmarkType = value ?? 'furniture'),
+              ),
+              ElevatedButton(onPressed: _fetchMap, child: const Icon(Icons.download)),
+              ElevatedButton(onPressed: _uploadMap, child: const Icon(Icons.cloud_upload)),
               ElevatedButton(onPressed: _uploadObstacles, child: const Icon(Icons.cloud_upload)),
               ElevatedButton(onPressed: () => cmd('/mission-save'), child: const Icon(Icons.save)),
               ElevatedButton(onPressed: () => cmd('/mission-save'), child: const Icon(Icons.save)),
@@ -219,7 +337,6 @@ class _ControlPageState extends State<ControlPage> {
               ElevatedButton(onPressed: () async { final r = await http.get(Uri.parse('$base/dock-status')); setState(() => _telem = r.body); }, child: const Icon(Icons.info)),
               ElevatedButton(onPressed: _planPath, child: const Icon(Icons.alt_route)),
               ElevatedButton(onPressed: _navigatePlanned, child: const Icon(Icons.play_arrow)),
-              ElevatedButton(onPressed: _doOta, child: const Icon(Icons.system_update)),
             ]),
             Padding(
               padding: const EdgeInsets.all(8),
@@ -236,15 +353,47 @@ class _ControlPageState extends State<ControlPage> {
                 final sz = Size(300, 300 * (roomH/roomW).clamp(0.5,2.0));
                 if (editMode == 'obstacle') {
                   _addObstacle(pos, sz);
-                } else {
+                } else if (editMode == 'waypoint') {
                   final wx = (pos.dx / sz.width) * roomW * 1000.0;
                   final wy = (1.0 - (pos.dy / sz.height)) * roomH * 1000.0;
                   cmd('/waypoint?x=${wx.toStringAsFixed(0)}&y=${wy.toStringAsFixed(0)}');
+                } else if (editMode == 'landmark') {
+                  final wx = (pos.dx / sz.width) * roomW * 1000.0;
+                  final wy = (1.0 - (pos.dy / sz.height)) * roomH * 1000.0;
+                  setState(() {
+                    landmarks.add(_Landmark(
+                      id: '${landmarkType}_${landmarks.length + 1}',
+                      type: landmarkType,
+                      x: wx,
+                      y: wy,
+                      w: landmarkType == 'wall' ? 2000 : 500,
+                      h: landmarkType == 'door' ? 2100 : landmarkType == 'window' ? 1200 : 800,
+                      d: landmarkType == 'wall' ? 100 : 500,
+                    ));
+                  });
                 }
               },
               onLongPressStart: (d) {
                 final box = context.findRenderObject() as RenderBox;
                 final pos = box.globalToLocal(d.globalPosition);
+                if (editMode == 'landmark' && landmarks.isNotEmpty) {
+                  final size = Size(300, 300 * (roomH / roomW).clamp(0.5, 2.0));
+                  _Landmark? nearest;
+                  double best = 1e9;
+                  for (final landmark in landmarks) {
+                    final px = (landmark.x / (roomW * 1000)) * size.width;
+                    final py = (1 - landmark.y / (roomH * 1000)) * size.height;
+                    final distance = (Offset(px, py) - pos).distance;
+                    if (distance < best) {
+                      best = distance;
+                      nearest = landmark;
+                    }
+                  }
+                  if (nearest != null && best < 24) {
+                    setState(() => landmarks.remove(nearest));
+                  }
+                  return;
+                }
                 if (obstacles.isEmpty) { setState(() => home = pos); return; }
                 // find nearest obstacle in pixel space
                 Offset? nearest;
@@ -266,7 +415,7 @@ class _ControlPageState extends State<ControlPage> {
               },
               child: CustomPaint(
                 size: Size(300, 300 * (roomH/roomW).clamp(0.5,2.0)),
-                painter: _MapPainter(roomW, roomH, home, obstacles, plannedPath, poseX, poseY, poseTheta),
+                painter: _MapPainter(roomW, roomH, home, obstacles, landmarks, plannedPath, poseX, poseY, poseTheta),
               ),
             ),
             Container(
@@ -289,9 +438,10 @@ class _MapPainter extends CustomPainter {
   final double w, h;
   final Offset? home;
   final List<Offset> obstacles;
+  final List<_Landmark> landmarks;
   final List<Offset> plannedPath;
   final double poseX, poseY, poseTheta;
-  _MapPainter(this.w, this.h, this.home, this.obstacles, this.plannedPath, this.poseX, this.poseY, this.poseTheta);
+  _MapPainter(this.w, this.h, this.home, this.obstacles, this.landmarks, this.plannedPath, this.poseX, this.poseY, this.poseTheta);
   @override
   void paint(Canvas canvas, Size size) {
     final p = Paint()..color = Colors.grey.shade700..strokeWidth = 1;
@@ -319,6 +469,30 @@ class _MapPainter extends CustomPainter {
       final px = (o.dx / (w * 1000.0)) * size.width;
       final py = (1.0 - (o.dy / (h * 1000.0))) * size.height;
       canvas.drawCircle(Offset(px, py), 4, op);
+    }
+    for (final landmark in landmarks) {
+      final px = (landmark.x / (w * 1000)) * size.width;
+      final py = (1 - landmark.y / (h * 1000)) * size.height;
+      final typePaint = Paint()
+        ..color = landmark.type == 'door'
+            ? Colors.purple
+            : landmark.type == 'window'
+                ? Colors.cyan
+                : landmark.type == 'wall'
+                    ? Colors.orange
+                    : landmark.type == 'charging_dock'
+                        ? Colors.amber
+                        : Colors.teal
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2;
+      final radius = (5 + (landmark.h / 300).clamp(0, 8)).toDouble();
+      canvas.drawCircle(Offset(px, py), radius, typePaint);
+      final label = landmark.type.toUpperCase();
+      final builder = TextPainter(
+        text: TextSpan(text: label, style: const TextStyle(color: Colors.white, fontSize: 8)),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      builder.paint(canvas, Offset(px + radius + 2, py - builder.height / 2));
     }
     final rx = (poseX / (w * 1000.0)) * size.width;
     final ry = (1.0 - (poseY / (h * 1000.0))) * size.height;

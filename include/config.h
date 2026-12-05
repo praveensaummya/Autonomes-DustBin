@@ -40,6 +40,11 @@ constexpr int EncoderRightPin = 2;
 constexpr float WheelDiameterMm = 65.0f;
 constexpr float WheelBaseMm = 150.0f;
 constexpr float TicksPerRev = 20.0f;
+constexpr float PoseGyroWeight = 0.90f;
+constexpr float NavTurnKpPwmPerRad = 150.0f;
+constexpr float NavTurnInPlaceRad = 0.5f;
+constexpr int NavMinSpeed = 70;
+constexpr float NavSlowRadiusMm = 100.0f;
 }
 
 enum class RoverMode { Manual, Auto };

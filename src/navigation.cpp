@@ -22,7 +22,6 @@ static std::vector<WP> waypoints;
 static size_t wpIndex = 0;
 static float targetX = 0, targetY = 0;
 static const float GoalRadiusMm = 50.0f;
-static const float TurnThresholdRad = 0.3f;
 
 void initNavigation() { navigating = false; reached = false; }
 
@@ -132,12 +131,22 @@ void updateNavigation() {
   while (err > PI) err -= 2*PI;
   while (err < -PI) err += 2*PI;
 
-  if (fabsf(err) > TurnThresholdRad) {
-    if (err > 0) { setLeftSide(-Config::FixedAutoSpeed); setRightSide(Config::FixedAutoSpeed); }
-    else { setLeftSide(Config::FixedAutoSpeed); setRightSide(-Config::FixedAutoSpeed); }
+  float correction = Config::NavTurnKpPwmPerRad * err;
+  if (fabsf(err) > Config::NavTurnInPlaceRad) {
+    float turn = fminf((float)Config::FixedAutoSpeed, fabsf(correction));
+    int direction = err > 0 ? 1 : -1;
+    setLeftSide((int)lroundf(-direction * turn));
+    setRightSide((int)lroundf(direction * turn));
   } else {
-    setLeftSide(Config::FixedAutoSpeed);
-    setRightSide(Config::FixedAutoSpeed);
+    float speedScale = fminf(1.0f, wdist / Config::NavSlowRadiusMm);
+    float baseSpeed = Config::NavMinSpeed +
+                      (Config::FixedAutoSpeed - Config::NavMinSpeed) * speedScale;
+    float leftSpeed = fmaxf(-Config::FixedAutoSpeed,
+                            fminf(Config::FixedAutoSpeed, baseSpeed - correction));
+    float rightSpeed = fmaxf(-Config::FixedAutoSpeed,
+                             fminf(Config::FixedAutoSpeed, baseSpeed + correction));
+    setLeftSide((int)lroundf(leftSpeed));
+    setRightSide((int)lroundf(rightSpeed));
   }
 }
 

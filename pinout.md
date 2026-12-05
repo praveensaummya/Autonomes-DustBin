@@ -1,149 +1,77 @@
+# Autonomous Dustbin Rover Pinout
 
+Pin assignments below are taken from `include/config.h`, `src/motors.cpp`,
+`src/lcd_display.cpp`, and `src/imu.cpp`. Confirm the labels on the exact
+development board before wiring.
 
-# ESP32 Autonomous Dustbin Rover - Pinout Guide
+## Controller
 
-## Project Overview
+- **MCU:** ESP32-S3 (PlatformIO environment: `esp32s3n16r8`)
+- **PlatformIO board ID:** `esp32-s3-devkitc-1`
+- **Framework:** Arduino
+- **Flash configuration:** 16 MB; PSRAM enabled
+- **Logic level:** 3.3 V GPIO
 
-- **Board**: ESP32 Dev Module
-- **Framework**: Arduino
-- **Purpose**: Autonomous waste bin with obstacle avoidance, IR sensors, servo lid control, and web interface
+## Motor drivers
 
-## Power Pins
+### L298N — left front and rear motors
 
-| Pin            | Function      | Notes                    |
-| -------------- | ------------- | ------------------------ |
-| **3.3V** | Power output  | 3.3V supply for sensors  |
-| **5V**   | Power output  | External component power |
-| **GND**  | Ground        | Common ground            |
-| **VIN**  | Input voltage | 7-12V recommended        |
+| L298N signal | ESP32-S3 GPIO | Firmware role |
+|---|---:|---|
+| IN1 | 6 | Left motor A direction |
+| IN2 | 7 | Left motor A direction |
+| IN3 | 9 | Left motor B direction |
+| IN4 | 10 | Left motor B direction |
+| ENA | 5 | Left motor A PWM |
+| ENB | 8 | Left motor B PWM |
 
-## Motor Control Pins
+### BTS7960B — right front and rear motors
 
-| Pin           | GPIO    | Function        |
-| ------------- | ------- | --------------- |
-| **ENA** | GPIO 32 | PWM Left Motor  |
-| **IN1** | GPIO 26 | Motor Direction |
-| **IN2** | GPIO 27 | Motor Direction |
-| **IN3** | GPIO 14 | Motor Direction |
-| **IN4** | GPIO 12 | Motor Direction |
-| **ENB** | GPIO 33 | PWM Right Motor |
+| Driver | RPWM | LPWM | R_EN | L_EN | Firmware role |
+|---|---:|---:|---:|---:|---|
+| BTS7960 #1 | 11 | 12 | 13 | 14 | Right front motor |
+| BTS7960 #2 | 15 | 16 | 17 | 18 | Right rear motor |
 
-**PWM Config**: Channel A (GPIO 32), Channel B (GPIO 33), 30kHz, 8-bit resolution
+Both BTS7960 enable pins are driven HIGH by firmware. Motor PWM is configured
+at 30 kHz, 8-bit resolution. Use a separate, correctly rated motor supply and
+join its ground to ESP32 ground; do not power the motors from the board's 3.3 V
+or 5 V pins.
 
-## Sensor Pins
+## Sensors and actuators
 
-| Pin                  | GPIO    | Component          |
-| -------------------- | ------- | ------------------ |
-| **trigPin**    | GPIO 5  | HC-SR04 Ultrasonic |
-| **echoPin**    | GPIO 18 | HC-SR04 Ultrasonic |
-| **irLeftPin**  | GPIO 34 | IR Obstacle Sensor |
-| **irRightPin** | GPIO 35 | IR Obstacle Sensor |
+| Device | ESP32-S3 GPIO / connection | Notes |
+|---|---|---|
+| HC-SR04 TRIG | 38 | Output |
+| HC-SR04 ECHO | 39 | Input; level-shift the 5 V echo signal to 3.3 V |
+| Left IR obstacle sensor | 40 | Digital input; output must be 3.3 V-safe |
+| Right IR obstacle sensor | 41 | Digital input; output must be 3.3 V-safe |
+| Left wheel encoder | 1 | Rising-edge input, internal pull-up |
+| Right wheel encoder | 2 | Rising-edge input, internal pull-up |
+| Lid servo signal | 4 | Servo library pulse range: 500–2400 µs |
 
-## Servo/Lid Control
+## I2C bus
 
-- **servoPin**: GPIO 4
-- **PWM**: 50 Hz, 500-2400 μs pulse width
-- **Positions**: 0° = closed, 90° = open
+The LCD and MPU-6050 share the I2C bus:
 
-## LCD Display (I2C)
+| Signal/device | Connection |
+|---|---|
+| SDA | GPIO 21 |
+| SCL | GPIO 22 |
+| 16×2 I2C LCD | Address `0x27` |
+| MPU-6050 | Address `0x68` |
 
-- **SDA**: GPIO 21
-- **SCL**: GPIO 22
-- **Address**: 0x27, 16x2 characters
+Check that I2C pull-ups and every module's supply voltage are compatible with
+the ESP32-S3's 3.3 V GPIO. Do not connect a 5 V pull-up directly to SDA/SCL.
 
-## WiFi Connectivity
+## Reserved / optional
 
-- **SSID**: `Chandana_Fiber`
-- **Password**: `#praveen0000`
-- **AP Mode**: `ESP32_Dustbin_Rover` / `password123`
+- Battery ADC monitoring is disabled: `BatteryPin = -1`.
+- Wi-Fi uses the ESP32-S3 radio; no GPIO assignment is needed.
+- GPIOs not listed here should be treated as unassigned by this firmware.
 
-## Custom LCD Characters
+## Firmware references
 
-- **wifiIcon**: WiFi connected home
-- **apIcon**: Access Point mode
-- **manualIcon**: Manual mode
-- **autoIcon**: Auto mode
-
-## Built-in LED
-
-- **GPIO 2**: Onboard ESP32 LED
-
-## Quick PDF Creation Instructions
-
-### Method 1: Markdown Editor
-
-1. Copy the content above
-2. Paste into: Typora, Mark Text, VS Code, Obsidian
-3. Export → Save as PDF
-
-### Method 2: Online Converter
-
-1. Save as `pinout.md`
-2. Go to: markdown2pdf.com, rarnik.com/markdown-pdf, similar
-3. Upload and download PDF
-
-### Method 3: Command Line
-
-```bash
-pandoc pinout.md -o pinout.pdf
-```
-
-### Method 4: Word/Docs
-
-1. Paste into Microsoft Word or Google Docs
-2. Format as needed
-3. File → Download → PDF
-
-### Method 5: PlatformIO IDE
-
-Since this is a PlatformIO project, you can also:
-
-1. Open in VS Code with PlatformIO extension
-2. Use the built-in markdown preview
-3. Export from there
-
----
-
-## Complete Pin Reference Table
-
-| Component       | GPIO Pins                     | Library/Function                                      |
-| --------------- | ----------------------------- | ----------------------------------------------------- |
-| Left Motor PWM  | GPIO 32                       | `ledcWrite(pwmChannelA, speed)`                     |
-| Right Motor PWM | GPIO 33                       | `ledcWrite(pwmChannelB, speed)`                     |
-| Left Motor Dir  | GPIO 26, 27                   | `digitalWrite(IN1/HIGH`, `digitalWrite(IN2, LOW)` |
-| Right Motor Dir | GPIO 14, 12                   | `digitalWrite(IN3/HIGH`, `digitalWrite(IN4, LOW)` |
-| Distance Sensor | GPIO 5 (trig), GPIO 18 (echo) | `pulseIn(echoPin, HIGH)`                            |
-| IR Left         | GPIO 34                       | `digitalRead(irLeftPin)`                            |
-| IR Right        | GPIO 35                       | `digitalRead(irRightPin)`                           |
-| Servo           | GPIO 4                        | `binServo.write(angle)`                             |
-| LCD SDA         | GPIO 21                       | `lcd.init()`, `lcd.setCursor()`                   |
-| LCD SCL         | GPIO 22                       | `lcd.print()`, `lcd.createChar()`                 |
-| WiFi            | Built-in                      | `WiFi.begin()`, `WebServer`                       |
-| Preferences     | Internal                      | `preferences.begin()`, `preferences.getString()`  |
-
----
-
-## Wiring Priority Order
-
-1. **Power**: Connect GND, 5V/VIN
-2. **Motors**: ENA(32), IN1(26), IN2(27), IN3(14), IN4(12), ENB(33)
-3. **Sensors**: trig(5), echo(18), irLeft(34), irRight(35)
-4. **Servo**: GPIO 4
-5. **LCD**: SDA(21), SCL(22)
-6. **Verify**: Upload test code, check all functions
-
----
-
-## Project Metadata
-
-- **Project**: Autonomes DustBin
-- **Board**: ESP32 Dev Module (`esp32dev`)
-- **Framework**: Arduino
-- **Libraries**: ESP32Servo, LiquidCrystal_I2C, WiFi, WebServer, Preferences
-- **Configuration**: `platformio.ini` - `platform = espressif32`, `board = esp32dev`
-- **Created**: November 2024
-- **Author**: rouger
-
----
-
-You now have all the pinout information needed to create a professional PDF. The content is organized in tables and diagrams that translate well to PDF format. Simply copy into your preferred editor and export!
+- Pin constants and motor/odometry tuning: [`include/config.h`](include/config.h)
+- Motor-driver wiring behavior: [`src/motors.cpp`](src/motors.cpp)
+- I2C initialization: [`src/lcd_display.cpp`](src/lcd_display.cpp)
+- PlatformIO target: [`platformio.ini`](platformio.ini)

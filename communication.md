@@ -46,6 +46,18 @@
 5. Controller phone receives telemetry via WebSocket.
 6. ESP32-S3 uses sensors/odometry/IMU for obstacle avoidance and navigation.
 
+## Versioned Map Format
+
+Maps uploaded to ESP32-S3 use JSON version `3` with millimetre units:
+
+- `room`: `{width, height}`
+- `home`: `{x, y, z}`
+- `path`: array of `{x, y, t}`
+- `obstacles`: array of `{x, y, w, h, d}`
+- `landmarks`: array of `{id, type, x, y, z, w, h, d, confidence}`
+
+Supported landmark types are `door`, `window`, `wall`, `furniture`, and `charging_dock`.
+
 ## Mounted Phone -> Controller Phone (optional)
 - Mounted phone performs AI perception + mapping and sends high-level commands (/goto, /waypoint, /return-home) to ESP32-S3.
 - Mounted phone can stream camera to controller via WebRTC or HTTP MJPEG (future).
